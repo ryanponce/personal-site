@@ -1,1 +1,2 @@
 /atom.xml /posts/atom.xml 301
+/images/honeymoon/* /posts/honeymoon/:splat 301

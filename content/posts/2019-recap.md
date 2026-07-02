@@ -1,5 +1,6 @@
 +++
 title = "2019 Recap"
+description = "Ryan Ponce's month-by-month recap of 2019."
 date = 2019-12-23
 +++
 

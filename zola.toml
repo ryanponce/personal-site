@@ -3,7 +3,7 @@ title = "Ryan Ponce"
 description = "Ryan Ponce's personal website"
 author = "Ryan Ponce"
 
-compile_sass = false
+compile_sass = true
 minify_html = true
 
 [markdown]

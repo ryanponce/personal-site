@@ -59,33 +59,3 @@ Chilled hard.
 ![Ryan taking a selfie with a Nikon F100](./nikon-selfie.jpg)
 ![Plants](./plants.jpg)
 ![Sandy in front of flowers at the Westin lobby](./westin-lobby.jpg)
-
-<pre class="scene" aria-label="palm tree on a beach with a sun and a sailboat">
-<span class="sun">                                          .   .
-                                           \ /
-                                          .-' '-.
-                                         .' o@o '.
-                                         ' o@@@o '
-                                         '. o@o .'
-                                          '-_ _-'
-                                           / \
-                                          .   .</span>
-
-<span class="frond">              'Xx   xX*,
-             ,*xXXx_xXx
-              _xXXXXXxx*,
-             ,*XXx@x@Xx
-               X @|@@ `x
-             '   </span><span class="trunk">||
-                 ||
-                 ||
-                 ||
-                 ||
-                 ||
-                 ||</span>
-<span class="sand">                 /sssssss.
-                /sssssSSSSsssssss.
-               /ssssSSSSSSSSSSsssssssss.</span>
-<span class="sea">~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
- ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~</span>
-</pre>

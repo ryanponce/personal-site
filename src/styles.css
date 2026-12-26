@@ -122,6 +122,5 @@ p:has(.company) { line-height: 1.82; }
 .column, .story > :not(:has(> img)) { width: 100%; max-width: 620px; margin-inline: auto; }
 .story > p:not(:has(> img)) { margin-block: 34px 14px; }
 .story > p:first-child { margin-top: 0; }
-.story > pre { margin-block: 56px 0; }
 
-.prose pre { overflow-x: auto; color: var(--muted); font: clamp(9px, 2.6vw, 12px) / 1.25 ui-monospace, Menlo, monospace; }
+.prose pre { overflow-x: auto; color: var(--muted); font: 0.8em / 1.5 ui-monospace, Menlo, monospace; }

@@ -1,6 +1,7 @@
 ---
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import avatar from '../assets/avatar.png';
 import defaultImage from '../content/posts/honeymoon/westin-ocean.jpg';
 import '../styles.css';
 
@@ -40,6 +41,7 @@ const isHome = Astro.url.pathname === '/';
   </head>
   <body>
     <main class:list={{ wide }}>
+      {isHome && <Image class="avatar" src={avatar} alt="Ryan in a Hawaiian shirt" width={64} height={64} widths={[64, 128, 192]} sizes="64px" loading="eager" />}
       {isHome ? <h1>Ryan Ponce</h1> : <p><a class="name" href="/">Ryan Ponce</a></p>}
       <slot />
     </main>

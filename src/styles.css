@@ -35,6 +35,7 @@ main {
   gap: 26px;
 }
 main.wide { max-width: 1028px; }
+.avatar { display: block; width: 64px; height: 64px; border-radius: 50%; }
 
 h1, h2, h3, p, ul, pre { margin: 0; }
 h1, h2, h3, .name { font-size: inherit; line-height: inherit; font-weight: 570; }

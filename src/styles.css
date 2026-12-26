@@ -11,8 +11,8 @@
   --text: #e0ded7;
   --muted: #9a9c99;
   --line: #5c5e5b;
-  --block: #272a27;
-  --block-hover: #343834;
+  --block: rgb(224 222 215 / 0.08);
+  --block-hover: rgb(224 222 215 / 0.15);
 }
 
 * { box-sizing: border-box; }
@@ -24,6 +24,28 @@ body {
   font: 380 clamp(18px, 4.7vw, 21px) / 1.62 Geist, 'Helvetica Neue', sans-serif;
   letter-spacing: 0.005em;
   -webkit-text-size-adjust: 100%;
+}
+
+body { position: relative; }
+
+/* Home page only: a grainy green gradient that fades into the background. */
+.wash {
+  position: absolute;
+  inset: 0 0 auto;
+  height: clamp(270px, 42vw, 430px);
+  background: url(/gradient/grain.png) 0 0 / 200px, url(/gradient/fern.webp) 50% 60% / cover;
+  background-blend-mode: overlay;
+  filter: saturate(0.62) brightness(0.74);
+  -webkit-mask: linear-gradient(#000 30%, transparent);
+  mask: linear-gradient(#000 30%, transparent);
+  pointer-events: none;
+}
+.wash + main { position: relative; }
+.wash + main h1 {
+  font-size: clamp(38px, 8.4vw, 54px);
+  font-weight: 620;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
 }
 
 main {

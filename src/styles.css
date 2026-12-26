@@ -57,7 +57,15 @@ main {
   gap: 26px;
 }
 main.wide { max-width: 1028px; }
-.avatar { display: block; width: 64px; height: 64px; border-radius: 50%; }
+/* The photo is a cut-out, so the green shows through the circle and its ring. */
+.avatar {
+  display: block;
+  width: 72px;
+  height: 72px;
+  border: 3px solid rgb(224 222 215 / 0.24);
+  border-radius: 50%;
+  background: rgb(224 222 215 / 0.18) padding-box;
+}
 
 h1, h2, h3, p, ul, pre { margin: 0; }
 h1, h2, h3, .name { font-size: inherit; line-height: inherit; font-weight: 570; }
@@ -177,7 +185,7 @@ footer a:hover, footer [aria-current] { color: var(--text); }
 
 .wash.short { height: 210px; }
 a.name { display: flex; align-items: center; gap: 12px; width: max-content; margin-bottom: 14px; }
-.name .avatar { width: 36px; height: 36px; }
+.name .avatar { width: 40px; height: 40px; border-width: 2px; }
 
 /* Resume: a line down the left, with one logo per job. */
 .timeline { --stop: 42px; list-style: none; margin: 6px 0 0; padding: 0; }

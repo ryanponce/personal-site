@@ -1,0 +1,71 @@
+---
+import { Image } from 'astro:assets';
+import Company from '../components/Company.astro';
+import Page from '../layouts/Page.astro';
+import { getPosts, getSets, getStream, postLabel, sample } from '../content';
+
+const [set, ...olderSets] = await getSets();
+const stream = await getStream();
+
+// Newest one-off photos first, then a few from the latest set.
+const singles = stream
+  .filter(({ data }) => !set || data.date >= set.post.data.date)
+  .slice(0, 4)
+  .map((photo) => ({ src: photo.data.photo, alt: postLabel(photo), href: `/photos/${photo.id}/` }));
+const fromSet = set
+  ? sample(set.photos, 5 - singles.length).map((src) => ({ src, alt: '', href: `/posts/${set.post.id}/` }))
+  : [];
+const strip = [...singles, ...fromSet];
+const total = [set, ...olderSets].reduce((sum, s) => sum + (s?.photos.length ?? 0), stream.length);
+const posts = await getPosts();
+---
+
+<Page>
+  <p>
+    Staff software engineer in Orange County. I work at
+    <Company name="Stripe" href="https://stripe.com" logo="stripe.svg" height=".82em" /> via
+    <Company name="OpenRouter" href="https://openrouter.ai" logo="openrouter.svg" height=".7em" />, on the Enterprise
+    team.
+  </p>
+  <p>
+    Before that I built the whole platform at
+    <Company name="New Range" href="https://newrange.com" logo="newrange.png" height=".6em" />, which helps
+    broker-dealers meet trade reporting rules. At <Company name="IEX" href="https://www.iex.io" logo="iex.svg" height=".76em" />,
+    I worked on letting shareholders vote on their tokenized assets and securities.
+  </p>
+  <p>
+    I was a founding engineer at <Company name="Say" logo="say.svg" height=".84em" />, which connected companies with their shareholders and was
+    acquired by <Company name="Robinhood" href="https://robinhood.com" logo="robinhood.svg" height=".88em" />. Earlier on I was at
+    <Company name="Acorns" href="https://www.acorns.com" logo="acorns.svg" height=".88em" />, an app for saving and
+    investing, and <Company name="Sweetgreen" href="https://www.sweetgreen.com" logo="sweetgreen.png" height=".84em" />.
+  </p>
+  <p>I love hanging out with my family, programming, tiki drinks and Disneyland.</p>
+
+  <div class="strip">
+    {
+      strip.map(({ src, alt, href }, i) => {
+        const last = i === strip.length - 1 && total > strip.length;
+        return (
+          <a class="more" data-more={last ? `+${total - strip.length}` : undefined} href={last ? '/photos/' : href} aria-label={last ? 'All photos' : alt || 'Photos from the latest trip'}>
+            <Image src={src} alt="" width={240} height={240} fit="cover" layout="none" widths={[240, 360]} sizes="118px" loading="eager" />
+          </a>
+        );
+      })
+    }
+  </div>
+  <p><a class="link" href="/photos/">Photos</a></p>
+
+  <ul class="posts">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/posts/${post.id}/`}>
+            <span>{postLabel(post)}</span>
+            <time datetime={post.data.date.toISOString()}>{post.data.date.getUTCFullYear()}</time>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <p><a class="link" href="/contact-me/">Contact me</a></p>
+</Page>

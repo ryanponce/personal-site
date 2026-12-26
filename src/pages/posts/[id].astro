@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { getPosts, longDate, postLabel } from '../../content';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, date, cover } = post.data;
+const { Content } = await render(post);
+---
+
+<Page title={postLabel(post)} image={cover} wide={!!cover}>
+  {
+    cover && (
+      <Image src={cover} alt="" width={1600} widths={[640, 960, 1600]} sizes="(max-width: 1028px) 100vw, 980px" loading="eager" fetchpriority="high" />
+    )
+  }
+  <header class:list={{ column: cover }}>
+    {title && <h1>{title}</h1>}
+    <time datetime={date.toISOString()}>{longDate(date)}</time>
+  </header>
+  <article class:list={['prose', { story: cover }]}><Content /></article>
+</Page>

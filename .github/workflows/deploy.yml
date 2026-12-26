@@ -20,13 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Zola
-        uses: taiki-e/install-action@v2
+      - uses: actions/setup-node@v4
         with:
-          tool: zola
+          node-version: 22
+          cache: npm
 
       - name: Build
-        run: zola build
+        run: |
+          npm ci
+          npm run build
 
       - name: Ensure Pages project exists
         continue-on-error: true
@@ -43,7 +45,7 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           command: >-
-            pages deploy public
+            pages deploy dist
             --project-name=ryanponce-com
             --branch=${{ github.head_ref || github.ref_name }}
             --commit-dirty=true

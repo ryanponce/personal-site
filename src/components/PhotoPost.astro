@@ -1,0 +1,20 @@
+---
+import { Image } from 'astro:assets';
+import { render, type CollectionEntry } from 'astro:content';
+import { longDate, postLabel } from '../content';
+
+interface Props {
+  photo: CollectionEntry<'photos'>;
+}
+const { photo } = Astro.props;
+const { Content } = await render(photo);
+---
+
+<article class="shot">
+  <a href={`/photos/${photo.id}/`}>
+    <Image src={photo.data.photo} alt={postLabel(photo)} width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" />
+  </a>
+  {photo.data.title && <p>{photo.data.title}</p>}
+  <Content />
+  <time datetime={photo.data.date.toISOString()}>{longDate(photo.data.date)}</time>
+</article>

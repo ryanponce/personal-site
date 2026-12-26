@@ -1,0 +1,15 @@
+---
+interface Props {
+  name: string;
+  logo: string;
+  /** Leave out when the company no longer has a site of its own. */
+  href?: string;
+  /** Tuned by eye so every logo looks the same size: wide ones shorter, thin ones taller. */
+  height?: string;
+}
+const { name, href, logo, height = '.8em' } = Astro.props;
+const Tag = href ? 'a' : 'span';
+---
+
+{/* Punctuation goes inside <Company>, so it never lands alone on the next line. */}
+<span class="keep"><Tag class="company" href={href}><img src={`/logos/${logo}`} alt="" style={`height:${height}`} /><span>{name}</span></Tag><slot /></span>

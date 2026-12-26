@@ -1,0 +1,22 @@
+---
+import Page from '../../layouts/Page.astro';
+import { getPosts, longDate, postLabel } from '../../content';
+
+const posts = await getPosts();
+---
+
+<Page title="Posts">
+  <h1>Posts</h1>
+  <ul class="posts">
+    {
+      posts.map((post) => (
+        <li>
+          <a href={`/posts/${post.id}/`}>
+            <span>{postLabel(post)}</span>
+            <time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Page>

@@ -1,0 +1,162 @@
+---
+import Page from '../layouts/Page.astro';
+
+interface Job {
+  company: string;
+  role: string;
+  years: string;
+  /** One logo, or two to stack them. */
+  logos?: string[];
+  href?: string;
+  notes: string[];
+  /** Articles published while I worked there. */
+  news?: { title: string; from: string; href: string }[];
+}
+
+// Newest first. Each entry is one stop on the timeline.
+const jobs: Job[] = [
+  {
+    company: 'Stripe, OpenRouter',
+    role: 'Staff Software Engineer',
+    years: '2026 – now',
+    logos: ['stripe.svg', 'openrouter.svg'],
+    notes: ['On the Enterprise team at OpenRouter, which became part of Stripe in 2026.'],
+  },
+  {
+    company: 'New Range',
+    role: 'Lead Software Engineer',
+    years: '2024 – 2026',
+    logos: ['newrange.png'],
+    href: 'https://newrange.com',
+    notes: [
+      'Founding engineer. Built all of the APIs, data processing, infrastructure and screens for a platform that helps broker-dealers meet trade reporting rules.',
+      'Set up all of AWS from scratch with Terraform, including Kafka.',
+    ],
+  },
+  {
+    company: 'IEX',
+    role: 'Staff Software Engineer',
+    years: '2022 – 2024',
+    logos: ['iex.svg'],
+    href: 'https://www.iex.io',
+    notes: [
+      'Joined Dispatch, a startup inside IEX, as a senior engineer and was promoted to staff. Led frontend engineering.',
+      'Worked on letting shareholders vote on their tokenized assets and securities.',
+      'Built Apple Pay and Google Pay checkout that ran inside web ads.',
+    ],
+    news: [
+      {
+        title: 'Dispatch launches with Lacoste',
+        from: 'Retail Insight Network, 2023',
+        href: 'https://www.retail-insight-network.com/news/dispatch-launches-ecommerce-platform/',
+      },
+      {
+        title: 'Why IEX started Dispatch',
+        from: 'Decrypt, 2023',
+        href: 'https://decrypt.co/122853/iex-flash-boys-fame-launched-web3-marketing-platform-dispatch',
+      },
+    ],
+  },
+  {
+    company: 'Say, Robinhood',
+    role: 'Senior Software Engineer',
+    years: '2017 – 2022',
+    logos: ['robinhood.svg', 'say.svg'],
+    notes: [
+      'Founding engineer at Say. Built the frontend from zero, and owned the proxy voting apps, shareholder Q&A, email templates and internal admin tools.',
+      'Moved to Robinhood’s brokerage team when it acquired Say in 2021. Built an in-house system for the investor communications that regulators require, replacing outside vendors.',
+    ],
+    news: [
+      {
+        title: 'Shareholder Q&A in the Robinhood app',
+        from: 'Robinhood, 2022',
+        href: 'https://robinhood.com/us/en/newsroom/robinhood-and-say-empower-a-new-generation-of-owners/',
+      },
+      {
+        title: 'Robinhood buys Say',
+        from: 'TechCrunch, 2021',
+        href: 'https://techcrunch.com/2021/08/10/robinhood-buys-say-technologies-for-140m-to-improve-shareholder-company-relations/',
+      },
+      {
+        title: 'Tesla takes questions through Say',
+        from: 'CNBC, 2019',
+        href: 'https://www.cnbc.com/2019/01/30/this-time-tesla-will-take-questions-from-regular-investors.html',
+      },
+    ],
+  },
+  {
+    company: 'Blast',
+    role: 'Software Engineer',
+    years: '2017',
+    notes: ['Third engineering hire at a savings and investing app for gamers. Built web apps in React and TypeScript, plus Rails APIs.'],
+  },
+  {
+    company: 'Sweetgreen',
+    role: 'Front-End Developer',
+    years: '2016 – 2017',
+    logos: ['sweetgreen.png'],
+    href: 'https://www.sweetgreen.com',
+    notes: ['Built online ordering in Ember.js, and made it faster and more accessible.'],
+    news: [
+      {
+        title: 'Sweetgreen goes cashless',
+        from: 'Fast Company, 2016',
+        href: 'https://www.fastcompany.com/3061731/sweetgreen-is-going-fully-cashless-in-2017',
+      },
+    ],
+  },
+  {
+    company: 'Acorns',
+    role: 'Software Engineer',
+    years: '2014 – 2016',
+    logos: ['acorns.svg'],
+    href: 'https://www.acorns.com',
+    notes: ['Third frontend engineer. Built the web app where customers sign up, manage accounts and follow their portfolios.'],
+    news: [
+      {
+        title: 'PayPal invests in Acorns',
+        from: 'TechCrunch, 2016',
+        href: 'https://techcrunch.com/2016/04/21/paypal-invests-30-million-in-acorns-investing-app/',
+      },
+    ],
+  },
+  {
+    company: 'Cal State Long Beach',
+    role: 'Geography and urban planning',
+    years: '',
+    notes: ['Left to program.'],
+  },
+];
+---
+
+<Page title="Resume" description="Where Ryan Ponce has worked, from Acorns to Stripe.">
+  <h1>Resume</h1>
+  <ol class="timeline">
+    {
+      jobs.map(({ company, role, years, logos = [], href, notes, news = [] }) => (
+        <li class:list={{ stacked: logos.length > 1 }}>
+          <span class="stops" aria-hidden="true">
+            {logos.length ? logos.map((logo) => <span class="stop"><img src={`/logos/${logo}`} alt="" /></span>) : <span class="stop">{company[0]}</span>}
+          </span>
+          <h2>{href ? <a href={href}>{company}</a> : company}</h2>
+          {years && <span class="years">{years}</span>}
+          <p class="role">{role}</p>
+          {notes.map((note) => <p>{note}</p>)}
+          {
+            news.length > 0 && (
+              <ul class="news">
+                {news.map(({ title, from, href: url }) => (
+                  <li>
+                    <a class="link" href={url}>{title}</a> <span>{from}</span>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </li>
+      ))
+    }
+  </ol>
+  <h2 class="section">What I use</h2>
+  <p>TypeScript, React, Next.js, GraphQL, Node.js, NestJS, PostgreSQL, Kafka, AWS, Terraform and Docker.</p>
+</Page>

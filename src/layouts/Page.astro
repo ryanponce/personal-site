@@ -1,0 +1,69 @@
+---
+import { getImage, Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import avatar from '../assets/avatar.png';
+import defaultImage from '../content/posts/honeymoon/westin-ocean.jpg';
+import '../styles.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: ImageMetadata;
+  wide?: boolean;
+}
+
+const { title, description = "Ryan Ponce's personal website", image = defaultImage, wide = false } = Astro.props;
+const fullTitle = title ? `${title} - Ryan Ponce` : 'Ryan Ponce';
+const url = new URL(Astro.url.pathname, Astro.site);
+const card = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', layout: 'none' });
+const isHome = Astro.url.pathname === '/';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#191b19" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="alternate" type="application/atom+xml" title="Ryan Ponce" href="/posts/atom.xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ryan Ponce" />
+    <meta property="og:title" content={title ?? 'Ryan Ponce'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL(card.src, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class:list={["wash", { short: !isHome }]} />
+    <main class:list={{ wide }}>
+      {
+        isHome ? (
+          <>
+            <Image class="avatar" src={avatar} alt="Ryan in a Hawaiian shirt" width={64} height={64} widths={[64, 128, 192]} sizes="64px" loading="eager" />
+            <h1>Ryan Ponce</h1>
+          </>
+        ) : (
+          <a class="name" href="/">
+            <Image class="avatar" src={avatar} alt="" width={36} height={36} widths={[64, 128]} sizes="36px" loading="eager" />
+            Ryan Ponce
+          </a>
+        )
+      }
+      <slot />
+      <footer>
+        <a href="/about-me/" aria-current={Astro.url.pathname === '/about-me/' ? 'page' : undefined}>About</a>
+        <a href="/resume/" aria-current={Astro.url.pathname === '/resume/' ? 'page' : undefined}>Resume</a>
+        <a href="mailto:ryan@ponce.la">Email</a>
+        <a href="https://www.linkedin.com/in/ryan-ponce/">LinkedIn</a>
+        <a href="https://github.com/ryanponce">GitHub</a>
+        <a href="https://x.com/pooooooooooonce">X</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -41,7 +41,7 @@ body { position: relative; }
   pointer-events: none;
 }
 .wash + main { position: relative; }
-.wash + main h1 {
+.wash:not(.short) + main h1 {
   font-size: clamp(38px, 8.4vw, 54px);
   font-weight: 620;
   line-height: 1.02;
@@ -94,10 +94,10 @@ time { color: var(--muted); }
 a.company:hover { background: var(--block-hover); }
 p:has(.company) { line-height: 1.82; }
 
-.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: 22px; }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: -8px; }
 .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 
-.posts { list-style: none; padding: 0; margin: 16px 0; }
+.posts { list-style: none; padding: 0; margin: -15px 0 0; }
 .posts a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 7px 0; }
 .posts a:hover span { text-decoration: underline 1px; text-underline-offset: 0.24em; }
 .posts time { flex: none; }
@@ -170,3 +170,52 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 }
 
 .prose pre { overflow-x: auto; color: var(--muted); font: 0.8em / 1.5 ui-monospace, Menlo, monospace; }
+
+.section { margin-top: 26px; }
+footer { display: flex; flex-wrap: wrap; gap: 6px clamp(10px, 3.3vw, 24px); margin-top: 44px; font-size: 0.88em; color: var(--muted); }
+footer a:hover, footer [aria-current] { color: var(--text); }
+
+.wash.short { height: 210px; }
+a.name { display: flex; align-items: center; gap: 12px; width: max-content; margin-bottom: 14px; }
+.name .avatar { width: 36px; height: 36px; }
+
+/* Resume: a line down the left, with one logo per job. */
+.timeline { --stop: 42px; list-style: none; margin: 6px 0 0; padding: 0; }
+.timeline li {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  padding: 0 0 38px calc(var(--stop) + clamp(14px, 3.6vw, 22px));
+}
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: calc(var(--stop) + 8px);
+  bottom: 8px;
+  left: calc(var(--stop) / 2 - 1px);
+  width: 2px;
+  border-radius: 2px;
+  background: rgb(224 222 215 / 0.14);
+}
+.stop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--stop);
+  height: var(--stop);
+  border-radius: 11px;
+  background: var(--block);
+  color: var(--muted);
+  font-weight: 570;
+}
+.stop img { max-width: 25px; max-height: 21px; border-radius: 0; }
+.stop img[src$='.png'] { border-radius: 4px; }
+.timeline h2:nth-child(2):has(+ .role) { grid-column: 1 / -1; }
+.timeline h2 a:hover { text-decoration: underline 1px; text-underline-offset: 0.24em; }
+.years { color: var(--muted); font-variant-numeric: tabular-nums; }
+.timeline p { grid-column: 1 / -1; font-size: 0.92em; margin-top: 7px; }
+.timeline .role { margin-top: 0; color: var(--muted); font-size: 1em; }

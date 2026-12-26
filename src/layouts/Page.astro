@@ -40,11 +40,30 @@ const isHome = Astro.url.pathname === '/';
     <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
-    {isHome && <div class="wash" />}
+    <div class:list={["wash", { short: !isHome }]} />
     <main class:list={{ wide }}>
-      {isHome && <Image class="avatar" src={avatar} alt="Ryan in a Hawaiian shirt" width={64} height={64} widths={[64, 128, 192]} sizes="64px" loading="eager" />}
-      {isHome ? <h1>Ryan Ponce</h1> : <p><a class="name" href="/">Ryan Ponce</a></p>}
+      {
+        isHome ? (
+          <>
+            <Image class="avatar" src={avatar} alt="Ryan in a Hawaiian shirt" width={64} height={64} widths={[64, 128, 192]} sizes="64px" loading="eager" />
+            <h1>Ryan Ponce</h1>
+          </>
+        ) : (
+          <a class="name" href="/">
+            <Image class="avatar" src={avatar} alt="" width={36} height={36} widths={[64, 128]} sizes="36px" loading="eager" />
+            Ryan Ponce
+          </a>
+        )
+      }
       <slot />
+      <footer>
+        <a href="/about-me/" aria-current={Astro.url.pathname === '/about-me/' ? 'page' : undefined}>About</a>
+        <a href="/resume/" aria-current={Astro.url.pathname === '/resume/' ? 'page' : undefined}>Resume</a>
+        <a href="mailto:ryan@ponce.la">Email</a>
+        <a href="https://www.linkedin.com/in/ryan-ponce/">LinkedIn</a>
+        <a href="https://github.com/ryanponce">GitHub</a>
+        <a href="https://x.com/pooooooooooonce">X</a>
+      </footer>
     </main>
   </body>
 </html>

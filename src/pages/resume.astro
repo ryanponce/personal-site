@@ -1,0 +1,123 @@
+---
+import Company from '../components/Company.astro';
+import Page from '../layouts/Page.astro';
+
+interface Job {
+  company: string;
+  role: string;
+  years: string;
+  logo?: string;
+  href?: string;
+  notes: string[];
+}
+
+// Newest first. Each entry is one stop on the timeline.
+const jobs: Job[] = [
+  {
+    company: 'Stripe',
+    role: 'Staff Software Engineer',
+    years: '2026 – now',
+    logo: 'stripe.svg',
+    href: 'https://stripe.com',
+    notes: [],
+  },
+  {
+    company: 'New Range',
+    role: 'Lead Software Engineer',
+    years: '2024 – 2026',
+    logo: 'newrange.png',
+    href: 'https://newrange.com',
+    notes: [
+      'Founding engineer. Built all of the APIs, data processing, infrastructure and screens for a platform that helps broker-dealers meet trade reporting rules.',
+      'Set up all of AWS from scratch with Terraform, including Kafka.',
+    ],
+  },
+  {
+    company: 'IEX',
+    role: 'Staff Software Engineer',
+    years: '2022 – 2024',
+    logo: 'iex.svg',
+    href: 'https://www.iex.io',
+    notes: [
+      'Joined Dispatch, a startup inside IEX, as a senior engineer and was promoted to staff. Led frontend engineering.',
+      'Worked on letting shareholders vote on their tokenized assets and securities.',
+      'Built Apple Pay and Google Pay checkout that ran inside web ads.',
+    ],
+  },
+  {
+    company: 'Robinhood',
+    role: 'Senior Software Engineer',
+    years: '2021 – 2022',
+    logo: 'robinhood.svg',
+    href: 'https://robinhood.com',
+    notes: [
+      'Moved to the brokerage team when Robinhood acquired Say.',
+      'Built an in-house system for the investor communications that regulators require, replacing outside vendors.',
+    ],
+  },
+  {
+    company: 'Say',
+    role: 'Senior Software Engineer',
+    years: '2017 – 2021',
+    logo: 'say.svg',
+    notes: [
+      'Founding engineer. Built the frontend from zero.',
+      'Owned the proxy voting apps, shareholder Q&A, email templates and internal admin tools.',
+    ],
+  },
+  {
+    company: 'Blast',
+    role: 'Software Engineer',
+    years: '2017',
+    notes: ['Third engineering hire at a savings and investing app for gamers. Built web apps in React and TypeScript, plus Rails APIs.'],
+  },
+  {
+    company: 'Sweetgreen',
+    role: 'Front-End Developer',
+    years: '2016 – 2017',
+    logo: 'sweetgreen.png',
+    href: 'https://www.sweetgreen.com',
+    notes: ['Built online ordering in Ember.js, and made it faster and more accessible.'],
+  },
+  {
+    company: 'Acorns',
+    role: 'Software Engineer',
+    years: '2014 – 2016',
+    logo: 'acorns.svg',
+    href: 'https://www.acorns.com',
+    notes: ['Third frontend engineer. Built the web app where customers sign up, manage accounts and follow their portfolios.'],
+  },
+  {
+    company: 'Cal State Long Beach',
+    role: 'Geography and urban planning',
+    years: '',
+    notes: ['Left to program.'],
+  },
+];
+---
+
+<Page title="Resume" description="Where Ryan Ponce has worked, from Acorns to Stripe.">
+  <h1>Resume</h1>
+  <ol class="timeline">
+    {
+      jobs.map(({ company, role, years, logo, href, notes }) => (
+        <li>
+          <span class="stop" aria-hidden="true">{logo ? <img src={`/logos/${logo}`} alt="" /> : company[0]}</span>
+          <h2>{href ? <a href={href}>{company}</a> : company}</h2>
+          {years && <span class="years">{years}</span>}
+          <p class="role">{role}</p>
+          {
+            company === 'Stripe' && (
+              <p>
+                On the Enterprise team at <Company name="OpenRouter" href="https://openrouter.ai" logo="openrouter.svg" height=".7em">,</Company> which is now part of Stripe.
+              </p>
+            )
+          }
+          {notes.map((note) => <p>{note}</p>)}
+        </li>
+      ))
+    }
+  </ol>
+  <h2 class="section">What I use</h2>
+  <p>TypeScript, React, Next.js, GraphQL, Node.js, NestJS, PostgreSQL, Kafka, AWS, Terraform and Docker.</p>
+</Page>

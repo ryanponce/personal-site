@@ -123,4 +123,27 @@ p:has(.company) { line-height: 1.82; }
 .story > p:not(:has(> img)) { margin-block: 34px 14px; }
 .story > p:first-child { margin-top: 0; }
 
+/* Full-screen photos, opened from a story. */
+main > img[role='button'], .story img[role='button'] { cursor: zoom-in; }
+img[role='button']:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0f110f; color: var(--text); overflow: hidden; }
+.viewer::backdrop { background: #0f110f; }
+.reel { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+.reel > div { flex: 0 0 100%; display: grid; place-items: center; min-width: 0; padding: 56px 88px; scroll-snap-align: center; scroll-snap-stop: always; }
+.reel img { width: auto; max-width: 100%; max-height: calc(100dvh - 112px); border-radius: 0; background: center / cover no-repeat; }
+.viewer .count { position: absolute; top: 14px; left: 20px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.viewer button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
+.viewer button:hover { color: var(--text); }
+.viewer button:disabled { visibility: hidden; }
+.viewer button:focus-visible { outline: 2px solid var(--text); outline-offset: -4px; }
+.viewer svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.viewer .close { top: 4px; right: 8px; }
+.viewer .prev { left: 12px; top: calc(50% - 24px); }
+.viewer .next { right: 12px; top: calc(50% - 24px); }
+@media (hover: none), (max-width: 700px) {
+  .viewer .prev, .viewer .next { display: none; }
+  .reel > div { padding-inline: 0; }
+}
+
 .prose pre { overflow-x: auto; color: var(--muted); font: 0.8em / 1.5 ui-monospace, Menlo, monospace; }

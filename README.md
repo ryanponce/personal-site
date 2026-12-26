@@ -62,9 +62,9 @@ date: 2026-12-26
 Moving my photos here so I can get off Instagram.
 ```
 
-## Change the home page text
+## Change the home page or About page
 
-Edit `src/pages/index.astro`. Company logos live in `public/logos/`.
+Edit `src/pages/index.astro` or `src/pages/about-me.astro`. Company logos live in `public/logos/`.
 
 ## Deploy
 

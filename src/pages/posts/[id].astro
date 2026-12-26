@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import Viewer from '../../components/Viewer.astro';
 import Page from '../../layouts/Page.astro';
 import { getPosts, longDate, postLabel } from '../../content';
 
@@ -24,4 +25,5 @@ const { Content } = await render(post);
     <time datetime={date.toISOString()}>{longDate(date)}</time>
   </header>
   <article class:list={['prose', { story: cover }]}><Content /></article>
+  {cover && <Viewer />}
 </Page>

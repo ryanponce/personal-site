@@ -1,8 +1,32 @@
 ---
+import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
+import selfie from '../content/posts/honeymoon/nikon-selfie.jpg';
 ---
 
-<Page title="About me">
+<Page title="About me" image={selfie}>
+  <Image src={selfie} alt="Ryan in a straw hat, taking a mirror selfie with a Nikon F100" width={1240} widths={[480, 640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" loading="eager" fetchpriority="high" />
   <h1>About me</h1>
-  <p>Coming soon...</p>
+  <p>Hi, I’m Ryan. I was born in Los Angeles and grew up in Orange County.</p>
+  <p>
+    I studied geography and city planning at Cal State Long Beach, then dropped out because I wanted to program and
+    didn’t want to study it in college. I still love urban planning. It’s just a hobby now.
+  </p>
+  <p>
+    After that I moved to the South, including North and South Carolina, to explore. I did a bunch of camping and road
+    trips around there and to national parks all over the country.
+  </p>
+  <p>
+    Then I moved to downtown LA, then to Williamsburg to work at Say, then back to LA, this time to Glassell Park and
+    Mt. Washington. I bought a house, got married and started a family. Now I’m back in Orange County.
+  </p>
+  <p>
+    I’ve been programming for 12 years. I also shoot film on the Nikon F100 in that photo. Some of those are on the
+    <a class="link" href="/photos/">Photos</a> page.
+  </p>
+  <p>
+    I made this site to share photos and short notes so I can get off Instagram. You can email me at
+    <a class="link" href="mailto:ryan@ponce.la">ryan@ponce.la</a> or find me on
+    <a class="link" href="https://www.linkedin.com/in/ryan-ponce/">LinkedIn</a>.
+  </p>
 </Page>

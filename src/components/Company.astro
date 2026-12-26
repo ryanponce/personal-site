@@ -11,4 +11,5 @@ const { name, href, logo, height = '.8em' } = Astro.props;
 const Tag = href ? 'a' : 'span';
 ---
 
-<Tag class="company" href={href}><img src={`/logos/${logo}`} alt="" style={`height:${height}`} /><span>{name}</span></Tag>
+{/* Punctuation goes inside <Company>, so it never lands alone on the next line. */}
+<span class="keep"><Tag class="company" href={href}><img src={`/logos/${logo}`} alt="" style={`height:${height}`} /><span>{name}</span></Tag><slot /></span>

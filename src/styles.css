@@ -64,6 +64,7 @@ time { color: var(--muted); }
   line-height: 1.52;
   white-space: nowrap;
 }
+.keep { white-space: nowrap; }
 .company > span { align-self: baseline; }
 .company img { flex: none; align-self: center; width: auto; margin-bottom: 0.04em; border-radius: 0; }
 .company img[src*='sweetgreen'] { border-radius: 0.2em; }

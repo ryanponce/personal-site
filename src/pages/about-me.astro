@@ -1,11 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import selfie from '../content/posts/honeymoon/nikon-selfie.jpg';
 ---
 
 <Page title="About me" image={selfie}>
-  <Image src={selfie} alt="Ryan in a straw hat, taking a mirror selfie with a Nikon F100" width={1240} widths={[480, 640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" loading="eager" fetchpriority="high" />
   <h1>About me</h1>
   <p>
     Hi, I’m Ryan. I was born in Los Angeles and grew up in Orange County. I studied geography and city planning at Cal

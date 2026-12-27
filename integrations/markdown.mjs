@@ -86,7 +86,7 @@ function list(pages) {
 
   return `# Ryan Ponce
 
-> Staff software engineer in Orange County, California. Works at Stripe via OpenRouter, on the Enterprise team.
+> Software engineer in Orange County, California. Works at Stripe via OpenRouter, on the Enterprise team.
 
 Every page has a Markdown copy: add \`index.md\` to its address.
 

@@ -70,3 +70,7 @@ Edit `src/pages/index.astro` or `src/pages/about-me.astro`. Company logos live i
 
 GitHub Actions builds the site and sends `dist/` to Cloudflare Pages on every push to `master`.
 Pull requests get a preview link.
+
+## Copies for AI agents
+
+The build writes a Markdown copy of every page next to it, such as `/about-me/index.md`, and lists them in `/llms.txt`. They are made from the finished pages by `integrations/markdown.mjs`, so there is nothing to update by hand.

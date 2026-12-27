@@ -2,6 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import markdown from './integrations/markdown.mjs';
 
 /** Tells the browser how wide each photo in a post really is, so a row of three doesn't download three full-size files. */
 const photoSizes = {
@@ -28,7 +29,7 @@ export default defineConfig({
   // Keeps the spaces between words and logos when a line wraps in the source.
   compressHTML: false,
   trailingSlash: 'always',
-  integrations: [sitemap(), photoSizes],
+  integrations: [sitemap(), photoSizes, markdown()],
   build: { inlineStylesheets: 'always' },
   image: { layout: 'constrained' },
 });

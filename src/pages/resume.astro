@@ -8,6 +8,8 @@ interface Job {
   /** One logo, or two to stack them. */
   logos?: string[];
   href?: string;
+  /** The part of the company name to link, when it isn't all of it. */
+  linkText?: string;
   notes: string[];
   /** Articles published while I worked there. */
   news?: { title: string; from: string; href: string }[];
@@ -66,11 +68,13 @@ const jobs: Job[] = [
   },
   {
     company: 'Say, Robinhood',
+    href: 'https://robinhood.com/us/en/say-by-robinhood/',
+    linkText: 'Say',
     role: 'Senior Software Engineer',
     years: '2017 – 2022',
     logos: ['robinhood.svg', 'say.svg'],
     notes: [
-      'First engineer at Say. Built the frontend from zero, and owned the proxy voting apps, shareholder Q&A, email templates and internal admin tools.',
+      'First engineer at Say, a platform connecting public companies directly with their shareholders. Built the frontend from zero and owned the proxy voting apps, shareholder Q&A, email templates and internal admin tools. It still runs today as Say by Robinhood.',
       'Moved to Robinhood’s brokerage team when it acquired Say in 2021. Built an in-house system for the investor communications regulators require, replacing outside vendors.',
     ],
     news: [
@@ -160,12 +164,12 @@ const jobs: Job[] = [
   <h1>Resume</h1>
   <ol class="timeline">
     {
-      jobs.map(({ company, role, years, logos = [], href, notes, news = [] }) => (
+      jobs.map(({ company, role, years, logos = [], href, linkText = company, notes, news = [] }) => (
         <li class:list={{ stacked: logos.length > 1 }}>
           <span class="stops" aria-hidden="true">
             {logos.length ? logos.map((logo) => <span class="stop"><img src={`/logos/${logo}`} alt="" /></span>) : <span class="stop">{company[0]}</span>}
           </span>
-          <h2>{href ? <a href={href}>{company}</a> : company}</h2>
+          <h2>{href ? <><a href={href}>{linkText}</a>{company.slice(linkText.length)}</> : company}</h2>
           {years && <span class="years">{years}</span>}
           <p class="role">{role}</p>
           {notes.map((note) => <p>{note}</p>)}

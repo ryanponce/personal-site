@@ -83,5 +83,23 @@ const is404 = Astro.url.pathname.startsWith('/404');
         <a href="https://x.com/pooooooooooonce">X</a>
       </footer>
     </main>
+    <pre id="timing" style="font-size:12px;white-space:pre-wrap;padding:20px">measuring</pre>
+    <script is:inline>
+      // Test only: when each part of the page was ready, in milliseconds.
+      addEventListener('load', () =>
+        setTimeout(() => {
+          const all = performance.getEntriesByType('resource').filter((e) => e.name.includes('//img.ryanponce.com/'));
+          const blurs = all.filter((e) => e.name.includes('blur='));
+          const photos = all.filter((e) => !e.name.includes('blur='));
+          const paint = performance.getEntriesByName('first-contentful-paint')[0]?.startTime ?? 0;
+          const lead = document.querySelector('[role=button]');
+          const leadBlur = blurs.find((e) => lead?.style.background.includes(e.name));
+          const leadPhoto = photos.find((e) => e.name === lead?.currentSrc);
+          const last = (list) => Math.round(Math.max(0, ...list.map((e) => e.responseEnd)));
+          document.getElementById('timing').textContent =
+            `TIMING text shown ${Math.round(paint)} | first blur ready ${Math.round(leadBlur ? leadBlur.responseEnd : paint)} | first photo ready ${Math.round(leadPhoto?.responseEnd ?? 0)} | last blur ready ${blurs.length ? last(blurs) : Math.round(paint)} | last photo ready ${last(photos)} | blur downloads ${blurs.length} | photo downloads ${photos.length}`;
+        }, 1500),
+      );
+    </script>
   </body>
 </html>

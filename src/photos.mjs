@@ -32,6 +32,6 @@ export function photoAttributes(photo, widths = [240, 360, 480, 640, 800, 1240, 
     srcset: fits.map((width) => `${at(width)} ${width}w`).join(', '),
     width: photo.width,
     height: photo.height,
-    style: `background:url(data:image/webp;base64,${photos[photo.key][2]}) center/cover`,
+    style: `background:url(${photoUrl(photo, 'width=40,blur=5,quality=50,format=auto')}) center/cover`,
   };
 }

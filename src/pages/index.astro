@@ -6,7 +6,7 @@ import Page from '../layouts/Page.astro';
 import { getPhotos, getPosts, latest, longDate, postLabel } from '../content';
 
 const strip = latest(await getPhotos(), 5);
-const posts = await getPosts();
+const posts = (await getPosts()).slice(0, 3);
 ---
 
 <Page>
@@ -39,7 +39,7 @@ const posts = await getPosts();
       ))
     }
   </div>
-  <h2 class="section">Posts</h2>
+  <h2 class="section"><a class="link" href="/posts/">Posts</a></h2>
   <ul class="posts">
     {
       posts.map((post) => (

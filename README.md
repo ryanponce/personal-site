@@ -1,7 +1,7 @@
 # ryanponce.com
 
-A static site built with [Astro](https://astro.build). The only JavaScript is two small scripts, for
-swiping photos and opening them full screen.
+A static site built with [Astro](https://astro.build). The only JavaScript is three small scripts,
+for swiping photos, opening them full screen and bringing them into focus as they load.
 
 ```sh
 npm install
@@ -16,12 +16,12 @@ Photos are in Cloudflare R2, not in this repo. Cloudflare resizes them for each 
 
 To add one:
 
-1. Clean it first: upright, sRGB, 2400px at most, and no location or other hidden data. This repo is public.
-2. Push it to the `photo-inbox` branch, in the folder it should have in R2: `photos/sunset.jpg`, `photos/beach-day/waves.jpg`
-   or `posts/my-trip/hotel.jpg`. Use lowercase letters, numbers and hyphens. A workflow there copies it to R2 through a small
-   Worker, `ryanponce-photo-uploader`, which never overwrites a photo and refuses any that still carry hidden data.
-3. Add its width and height to `src/photos.json`.
-4. Use its address, like `https://img.ryanponce.com/photos/sunset.jpg`.
+1. `node scripts/photo.mjs ~/IMG_1234.jpg photos/beach-day/waves`. It turns the photo upright, removes its location and other
+   hidden data, and saves a clean copy in `inbox/`. It also adds the photo's size and a tiny blurred copy to `src/photos.json`.
+   The name starts with `photos/` or `posts/`, in lowercase letters, numbers and hyphens.
+2. Push what's in `inbox/` to the `photo-inbox` branch. A workflow there copies it to R2 through a small Worker,
+   `ryanponce-photo-uploader`, which never overwrites a photo and refuses any that still carry hidden data.
+3. Use its address, like `https://img.ryanponce.com/photos/beach-day/waves.jpg`.
 
 To replace a photo, give the new one a new name. Browsers keep the old one for a year.
 

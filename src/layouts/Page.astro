@@ -42,6 +42,19 @@ const is404 = Astro.url.pathname.startsWith('/404');
     <meta property="og:url" content={url} />
     <meta property="og:image" content={card} />
     <meta name="twitter:card" content="summary_large_image" />
+    {/* A photo that took a moment comes into focus. One the browser already had just shows. */}
+    <script is:inline>
+      document.addEventListener(
+        'load',
+        ({ target }) => {
+          if (!(target instanceof HTMLImageElement) || !target.style.background || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          if (!(performance.getEntriesByName(target.currentSrc)[0]?.duration > 80)) return;
+          const clipPath = 'inset(0 round 6px)';
+          target.animate([{ filter: 'blur(10px)', clipPath }, { filter: 'blur(0)', clipPath }], { duration: 280, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+        },
+        true,
+      );
+    </script>
   </head>
   {/* Without a touch listener, Safari on iPhone skips the pressed look. */}
   <body ontouchstart="">

@@ -201,16 +201,18 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 /* It fills the screen, so a focus ring would only frame the page. The buttons keep theirs. */
 .reel:focus-visible { outline: none; }
 .reel > div { flex: 0 0 100%; display: grid; place-items: center; min-width: 0; padding: 56px 88px; scroll-snap-align: center; scroll-snap-stop: always; }
-.reel img { width: auto; max-width: 100%; max-height: calc(100dvh - 112px); border-radius: 0; background: center / cover no-repeat; }
+.reel { --tall: calc(100dvh - 112px); }
+/* Sized before it arrives, so there's something to show in the meantime. */
+.reel img { width: min(100%, var(--tall) * var(--ratio)); min-height: 0; border-radius: 0; background: center / cover no-repeat; }
 .viewer .count { position: absolute; top: 14px; left: 20px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
 .viewer .words { position: absolute; inset: auto 0 0; display: none; padding: 14px max(20px, calc(50% - 310px)) max(18px, env(safe-area-inset-bottom)); font-size: 16px; line-height: 1.45; text-align: center; text-wrap: balance; }
 .viewer .words time { display: block; font-size: 14px; }
 .told .words { display: block; }
 .told .reel > div { padding-bottom: 108px; }
-.told .reel img { max-height: calc(100dvh - 164px); }
+.told .reel { --tall: calc(100dvh - 164px); }
 @media (max-width: 700px) {
   .told .reel > div { padding-bottom: 150px; }
-  .told .reel img { max-height: calc(100dvh - 206px); }
+  .told .reel { --tall: calc(100dvh - 206px); }
 }
 .viewer button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
 .viewer button:hover { color: var(--text); }

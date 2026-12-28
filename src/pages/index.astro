@@ -32,10 +32,10 @@ const posts = (await getPosts()).slice(0, 5);
   <p>I love hanging out with my family, programming, tiki drinks and Disneyland.</p>
 
   <h2 class="section"><a class="link" href="/photos/">Photos</a></h2>
-  <div class="strip" style={`--count:${strip.length}`}>
+  <div class="strip" style={`--count:${strip.filter(({ hidden }) => !hidden).length}`}>
     {
-      strip.map(({ src, alt }) => (
-        <Image src={src} alt={alt} width={1240} widths={[160, 240, 360, 640, 800, 1240]} sizes="(max-width: 668px) 30vw, 200px" loading="eager" />
+      strip.map(({ src, alt, entry, hidden }) => (
+        <Image src={src} alt={alt} width={1240} widths={[160, 240, 360, 640, 800, 1240]} sizes="(max-width: 668px) 30vw, 200px" loading={hidden ? 'lazy' : 'eager'} hidden={hidden} data-entry={entry} />
       ))
     }
   </div>

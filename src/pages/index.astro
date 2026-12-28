@@ -48,7 +48,7 @@ const posts = await getPosts();
       strip.map(({ src, alt, href }, i) => {
         const last = i === strip.length - 1 && total > strip.length;
         return (
-          <a class="more" data-more={last ? `+${total - strip.length}` : undefined} href={last ? '/photos/' : href} aria-label={last ? 'All photos' : alt || 'Photos from the latest trip'}>
+          <a class="more" data-more={last ? `+${total - strip.length}` : undefined} href={last ? '/photos/' : href} aria-label={last ? 'All photos' : alt || 'Photos from the latest album'}>
             <Image src={src} alt="" width={240} height={240} fit="cover" layout="none" widths={[240, 360]} sizes="118px" loading="eager" />
           </a>
         );

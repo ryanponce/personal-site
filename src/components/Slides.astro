@@ -1,15 +1,15 @@
 ---
 // A few photos from one moment, side by side. The browser's own scrolling does the swiping.
 // Photos keep their shape and share one height, set so the widest still leaves the next one peeking in.
-import { Image } from 'astro:assets';
-import type { ImageMetadata } from 'astro';
+import type { Photo as PhotoFile } from '../photos.mjs';
+import Photo from './Photo.astro';
 
 interface Props {
-  photos: { src: ImageMetadata; alt: string }[];
+  photos: { src: PhotoFile; alt: string }[];
   about?: Record<string, string>;
 }
 const { photos, about } = Astro.props;
-const ratio = ({ width, height }: ImageMetadata) => width / height;
+const ratio = ({ width, height }: PhotoFile) => width / height;
 const widest = Math.max(...photos.map(({ src }) => ratio(src)));
 ---
 
@@ -17,11 +17,10 @@ const widest = Math.max(...photos.map(({ src }) => ratio(src)));
   <div class="track">
     {
       photos.map(({ src, alt }) => (
-        <Image
+        <Photo
           src={src}
           alt={alt}
           {...about}
-          width={1240}
           widths={[360, 480, 640, 800, 1240]}
           sizes={`(max-width: 668px) ${Math.round((88 * ratio(src)) / widest)}vw, ${Math.min(545, Math.round(560 * ratio(src)))}px`}
         />

@@ -98,10 +98,6 @@ ${top.join('\n')}
 
 ${inFolder('posts/').join('\n')}
 
-## Photos
-
-${inFolder('photos/').join('\n') || '- See the Photos page'}
-
 ## Contact
 
 - Email: ryan@ponce.la

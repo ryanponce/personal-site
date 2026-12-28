@@ -14,16 +14,12 @@ const { title, date, cover } = post.data;
 const { Content } = await render(post);
 ---
 
-<Page title={postLabel(post)} image={cover} wide={!!cover}>
-  {
-    cover && (
-      <Image src={cover} alt="" width={1600} widths={[640, 960, 1600]} sizes="(max-width: 1028px) 100vw, 980px" loading="eager" fetchpriority="high" />
-    )
-  }
-  <header class:list={{ column: cover }}>
+<Page title={postLabel(post)} image={cover}>
+  <header>
     {title && <h1>{title}</h1>}
     <time datetime={date.toISOString()}>{longDate(date)}</time>
   </header>
+  {cover && <Image src={cover} alt="" width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" loading="eager" fetchpriority="high" />}
   <article class:list={['prose', { story: cover }]}><Content /></article>
   {cover && <Viewer />}
 </Page>

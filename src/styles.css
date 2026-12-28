@@ -28,6 +28,8 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+/* Keeps the header in the same spot on pages with and without a scrollbar. */
+html { scrollbar-gutter: stable; }
 body { position: relative; }
 
 /* Home page only: a grainy green gradient that fades into the background. */
@@ -58,7 +60,6 @@ main {
   flex-direction: column;
   gap: 26px;
 }
-main.wide { max-width: 1028px; }
 /* The photo is a cut-out, so the green shows through the circle and its ring. */
 .avatar {
   display: block;
@@ -77,12 +78,12 @@ a:focus-visible { outline: 2px solid var(--text); outline-offset: 4px; border-ra
 img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
 time { color: var(--muted); }
 
-.link, .prose a, .photo p a {
+.link, .prose a {
   text-decoration: underline 1px var(--line);
   text-underline-offset: 0.24em;
 }
-.link, .prose a, .photo p a { transition: text-decoration-color 150ms; }
-.link:hover, .prose a:hover, .photo p a:hover { text-decoration-color: var(--text); }
+.link, .prose a { transition: text-decoration-color 150ms; }
+.link:hover, .prose a:hover { text-decoration-color: var(--text); }
 
 /*
  * Company names: a soft block with the logo and the name.
@@ -106,26 +107,26 @@ time { color: var(--muted); }
 a.company:hover { background: var(--block-hover); }
 p:has(.company) { line-height: 1.82; }
 
-.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin-top: -8px; }
+.strip { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 8px; margin-top: -8px; }
 .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 .posts { list-style: none; padding: 0; margin: -15px 0 0; }
 .posts a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; }
-.posts span, .set strong, .timeline h2 a { text-decoration: underline 1px transparent; text-underline-offset: 0.24em; transition: text-decoration-color 150ms; }
+.posts span, .timeline h2 a { text-decoration: underline 1px transparent; text-underline-offset: 0.24em; transition: text-decoration-color 150ms; }
 .posts a:hover span { text-decoration-color: currentColor; }
 .posts time { flex: none; }
 
-/* Single photos and trips in one column, newest first. */
+/* The Photos page: one column, newest first. */
 .feed { display: flex; flex-direction: column; gap: clamp(52px, 9vw, 80px); }
 .shot { display: flex; flex-direction: column; }
-.shot > a { margin-bottom: 12px; }
+.shot > img { margin-bottom: 12px; }
 .shot img { width: 100%; }
-.shot time, .photo time { font-size: 0.8em; }
+.shot time { font-size: 0.8em; }
 
 /* A few photos from one moment. They share a height, and the next one always peeks in. */
 .slides { container-type: inline-size; }
 .track { position: relative; display: flex; gap: 8px; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
-.shot .track img, .photo .track img {
+.shot .track img {
   flex: none;
   width: auto;
   height: min(560px, 74vh, calc(88cqi / var(--widest)));
@@ -152,26 +153,6 @@ p:has(.company) { line-height: 1.82; }
   .steps .count { line-height: 2; }
 }
 
-/* A set of photos: one big, three small, and how many more there are. */
-.set { display: flex; flex-direction: column; gap: 10px; }
-.set > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.set p { display: flex; justify-content: space-between; margin-top: 4px; }
-.set strong { font-weight: 400; }
-.set:hover strong { text-decoration-color: currentColor; }
-
-.more { display: block; position: relative; }
-.more[data-more]::after {
-  content: attr(data-more);
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  background: rgb(0 0 0 / 0.5);
-}
-
-.photo { display: flex; flex-direction: column; gap: 14px; }
-.photo img { width: auto; max-height: 82vh; margin-right: auto; }
 
 .prose { display: flex; flex-direction: column; gap: 20px; }
 .prose h2, .prose h3 { margin-top: 14px; }
@@ -183,14 +164,13 @@ p:has(.company) { line-height: 1.82; }
 .row > *, .prose p > img + img, .prose p > img:has(+ img) { flex: 1 1 0; min-width: 0; }
 .row img, .prose p > img + img, .prose p > img:has(+ img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 
-/* Photo stories: wide photos, with the words in a narrower column. */
+/* Photo posts: photos close together, with more room around the words. */
 .story { gap: 10px; }
-.column, .story > :not(:has(> img)) { width: 100%; max-width: 620px; margin-inline: auto; }
 .story > p:not(:has(> img)) { margin-block: 34px 14px; }
 .story > p:first-child { margin-top: 0; }
 
-/* Full-screen photos, opened from a story. */
-main > img[role='button'], .story img[role='button'], .track img[role='button'] { cursor: zoom-in; }
+/* Full-screen photos. Tapping any photo opens one. */
+img[role='button'] { cursor: zoom-in; }
 img[role='button']:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0f110f; color: var(--text); overflow: hidden; }
@@ -273,14 +253,14 @@ a.name { display: flex; align-items: center; gap: 12px; width: max-content; marg
 .news span { color: var(--muted); white-space: nowrap; }
 
 /*
- * Motion. Small and quick: things give a little when pressed, and pages and photos fade or grow into each other.
+ * Motion. Small and quick: things give a little when pressed, pages fade, and a photo grows into full screen.
  * None of it runs for people who ask their device for less motion.
  */
-.strip a, .shot > a, .set, .viewer button { transition: scale 150ms var(--ease); }
+img[role='button'], .viewer button { transition: scale 150ms var(--ease); }
 
 @media (prefers-reduced-motion: no-preference) {
-  a.company:active, .strip a:active { scale: 0.97; }
-  .shot > a:active, .set:active { scale: 0.99; }
+  a.company:active { scale: 0.97; }
+  img[role='button']:active { scale: 0.985; }
   .steps button:active:not([aria-disabled='true']), .viewer button:active { scale: 0.92; }
 
   .steps .count span { transition: translate 220ms var(--ease), opacity 160ms; }
@@ -291,16 +271,12 @@ a.name { display: flex; align-items: center; gap: 12px; width: max-content; marg
   @view-transition { navigation: auto; }
   ::view-transition { background: var(--bg); }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
-  ::view-transition-group(avatar) { animation-duration: 240ms; animation-timing-function: var(--ease); }
 
   /* The photo you open grows from where it was. The old copy stays underneath until the new one has faded in. */
   ::view-transition-group(photo) { animation-duration: 280ms; animation-timing-function: var(--ease); }
   ::view-transition-image-pair(photo) { overflow: hidden; border-radius: 6px; }
   ::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
   ::view-transition-old(photo) { animation: none; }
-  /* Nothing on the next page to grow into, so it just leaves. */
-  ::view-transition-old(photo):only-child { animation: leave 120ms both; }
   ::view-transition-new(photo) { animation: arrive 160ms both; }
 }
 @keyframes arrive { from { opacity: 0; } }
-@keyframes leave { to { opacity: 0; } }

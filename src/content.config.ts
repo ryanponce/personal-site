@@ -10,7 +10,7 @@ const posts = defineCollection({
       // Leave the title out and the post becomes a short note.
       title: z.string().optional(),
       date: z.coerce.date(),
-      // A cover turns the post into a photo set: wide photos, and a spot on /photos/.
+      // The first photo in a photo post. Its photos also open full screen.
       cover: image().optional(),
     }),
 });

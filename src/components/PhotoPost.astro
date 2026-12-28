@@ -14,14 +14,8 @@ const Wrap = photos ? Slides : Fragment;
 const { Content } = await render(photo);
 ---
 
-<article class="shot">
-  {
-    src && (
-      <a href={`/photos/${photo.id}/`}>
-        <Image src={src} alt={postLabel(photo)} width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" />
-      </a>
-    )
-  }
+<article class="shot" id={photo.id}>
+  {src && <Image src={src} alt={postLabel(photo)} width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" />}
   <Wrap {...photos && { photos }}>
     {photo.data.title && <p>{photo.data.title}</p>}
     <Content />

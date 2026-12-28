@@ -12,10 +12,9 @@ const photoSizes = {
       for (const { pathname } of pages.filter((page) => /^posts\/.+/.test(page.pathname))) {
         const file = fileURLToPath(new URL(`${pathname.replace(/\/$/, '')}/index.html`, dir));
         const html = await readFile(file, 'utf8');
-        const width = html.includes('prose story') ? 980 : 620;
         const fixed = html.replace(/<p>\s*(?:<img [^>]+>\s*)+<\/p>/g, (row) => {
           const count = row.match(/<img /g).length;
-          const sizes = `(max-width: ${width + 48}px) ${Math.round(100 / count)}vw, ${Math.round(width / count)}px`;
+          const sizes = `(max-width: 668px) ${Math.round(100 / count)}vw, ${Math.round(620 / count)}px`;
           return row.replace(/ sizes="[^"]*"/g, ` sizes="${sizes}"`);
         });
         await writeFile(file, fixed);

@@ -1,4 +1,3 @@
-import type { ImageMetadata } from 'astro';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 const newestFirst = (a: { data: { date: Date } }, b: { data: { date: Date } }) =>
@@ -11,28 +10,15 @@ export const getPhotos = async () => (await getCollection('photos')).sort(newest
 export const photosIn = (entry: CollectionEntry<'photos'>) =>
   entry.data.photos ?? [{ src: entry.data.photo!, alt: postLabel(entry) }];
 
-const files = import.meta.glob<ImageMetadata>('./content/posts/*/*.{jpg,jpeg,png,webp}', {
-  eager: true,
-  import: 'default',
-});
-
-/** Posts with a cover, each with its photos in the order they appear. */
-export async function getSets() {
-  return (await getPosts()).flatMap((post) => {
-    const { cover } = post.data;
-    if (!cover) return [];
-    const inText = [...(post.body ?? '').matchAll(/!\[[^\]]*\]\(\.\/([^)\s]+)\)/g)]
-      .map(([, name]) => files[`./content/posts/${post.id}/${name}`])
-      .filter((file) => file !== undefined);
-    return [{ post, photos: [cover, ...inText.filter((file) => file.src !== cover.src)] }];
-  });
+/** The latest photos: one from each entry first, then more from each until there are enough. */
+export function latest(entries: CollectionEntry<'photos'>[], count: number) {
+  const all = entries.slice(0, count).flatMap((entry, e) => photosIn(entry).map((photo, turn) => ({ photo, e, turn })));
+  return all
+    .sort((a, b) => a.turn - b.turn || a.e - b.e)
+    .slice(0, count)
+    .sort((a, b) => a.e - b.e || a.turn - b.turn)
+    .map(({ photo }) => photo);
 }
-
-/** A few photos spread evenly through a set, so a preview shows some variety. */
-export const sample = <T>(items: T[], count: number) =>
-  items.length <= count
-    ? items
-    : Array.from({ length: count }, (_, i) => items[Math.floor((i * items.length) / count)]!);
 
 /** A post's or photo's title, or its text when it has none. Long text is cut to the first sentence. */
 export function postLabel(post: CollectionEntry<'posts'> | CollectionEntry<'photos'>) {

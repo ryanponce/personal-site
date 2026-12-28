@@ -30,5 +30,6 @@ export default defineConfig({
   trailingSlash: 'always',
   integrations: [sitemap(), photoSizes, markdown()],
   build: { inlineStylesheets: 'always' },
-  image: { layout: 'constrained' },
+  // The sizes made for photos in posts. Phones and rows of small photos need the ones under 800.
+  image: { layout: 'constrained', breakpoints: [240, 360, 480, 640, 800, 1240, 1600, 2400] },
 });

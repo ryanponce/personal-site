@@ -20,7 +20,7 @@ const widest = Math.max(...photos.map(({ src }) => ratio(src)));
           src={src}
           alt={alt}
           width={1240}
-          widths={[640, 960, 1240]}
+          widths={[360, 480, 640, 800, 1240]}
           sizes={`(max-width: 668px) ${Math.round((88 * ratio(src)) / widest)}vw, ${Math.min(545, Math.round(560 * ratio(src)))}px`}
         />
       ))

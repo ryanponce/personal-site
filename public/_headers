@@ -1,3 +1,10 @@
+# Built photos and scripts get a new name whenever they change, so browsers can keep them.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /*.md
   Content-Type: text/markdown; charset=utf-8
   X-Robots-Tag: noindex

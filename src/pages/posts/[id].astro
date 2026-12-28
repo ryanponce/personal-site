@@ -19,7 +19,7 @@ const { Content } = await render(post);
     {title && <h1>{title}</h1>}
     <time datetime={date.toISOString()}>{longDate(date)}</time>
   </header>
-  {cover && <Image src={cover} alt="" width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" loading="eager" fetchpriority="high" />}
+  {cover && <Image src={cover} alt={postLabel(post)} width={1600} widths={[480, 640, 800, 1240, 1600]} sizes="(max-width: 668px) 100vw, 620px" quality={70} loading="eager" fetchpriority="high" />}
   <article class:list={['prose', { story: cover }]}><Content /></article>
   {cover && <Viewer />}
 </Page>

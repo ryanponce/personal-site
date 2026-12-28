@@ -6,7 +6,7 @@ import Page from '../layouts/Page.astro';
 import { getPhotos, getPosts, latest, longDate, postLabel } from '../content';
 
 const strip = latest(await getPhotos(), 5);
-const posts = (await getPosts()).slice(0, 3);
+const posts = (await getPosts()).slice(0, 5);
 ---
 
 <Page>
@@ -35,7 +35,7 @@ const posts = (await getPosts()).slice(0, 3);
   <div class="strip" style={`--count:${strip.length}`}>
     {
       strip.map(({ src, alt }) => (
-        <Image src={src} alt={alt} width={1240} widths={[240, 360, 640, 960, 1240]} sizes="(max-width: 668px) 32vw, 200px" loading="eager" />
+        <Image src={src} alt={alt} width={1240} widths={[160, 240, 360, 640, 800, 1240]} sizes="(max-width: 668px) 30vw, 200px" loading="eager" />
       ))
     }
   </div>

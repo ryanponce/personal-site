@@ -15,7 +15,7 @@ const { Content } = await render(photo);
 ---
 
 <article class="shot" id={photo.id}>
-  {src && <Image src={src} alt={postLabel(photo)} width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" />}
+  {src && <Image src={src} alt={postLabel(photo)} width={1240} widths={[360, 480, 640, 800, 1240]} sizes="(max-width: 668px) 100vw, 620px" />}
   <Wrap {...photos && { photos }}>
     {photo.data.title && <p>{photo.data.title}</p>}
     <Content />

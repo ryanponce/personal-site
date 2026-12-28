@@ -110,12 +110,33 @@ p:has(.company) { line-height: 1.82; }
 
 .strip { display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); gap: 8px; margin-top: -8px; }
 .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+/* A small count in the corner when there is more than one photo to swipe through. */
+.moment { position: relative; }
+.moment[data-more]::after {
+  content: attr(data-more);
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  min-width: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  background: rgb(15 17 15 / 0.62);
+  font-size: 14px;
+  line-height: 26px;
+  text-align: center;
+  pointer-events: none;
+}
 
 .posts { list-style: none; padding: 0; margin: -15px 0 0; }
 .posts a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; }
 .posts span, .timeline h2 a { text-decoration: underline 1px transparent; text-underline-offset: 0.24em; transition: text-decoration-color 150ms; }
 .posts a:hover span { text-decoration-color: currentColor; }
 .posts time { flex: none; }
+/* On a phone the date goes under the title, so titles don't get squeezed. */
+@media (max-width: 480px) {
+  .posts a { flex-direction: column; gap: 0; }
+  .posts time { font-size: 0.86em; line-height: 1.4; }
+}
 
 /* The Photos page: one column, newest first. */
 .feed { display: flex; flex-direction: column; gap: clamp(52px, 9vw, 80px); }
@@ -182,6 +203,15 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .reel > div { flex: 0 0 100%; display: grid; place-items: center; min-width: 0; padding: 56px 88px; scroll-snap-align: center; scroll-snap-stop: always; }
 .reel img { width: auto; max-width: 100%; max-height: calc(100dvh - 112px); border-radius: 0; background: center / cover no-repeat; }
 .viewer .count { position: absolute; top: 14px; left: 20px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
+.viewer .words { position: absolute; inset: auto 0 0; display: none; padding: 14px max(20px, calc(50% - 310px)) max(18px, env(safe-area-inset-bottom)); font-size: 16px; line-height: 1.45; text-align: center; text-wrap: balance; }
+.viewer .words time { display: block; font-size: 14px; }
+.told .words { display: block; }
+.told .reel > div { padding-bottom: 108px; }
+.told .reel img { max-height: calc(100dvh - 164px); }
+@media (max-width: 700px) {
+  .told .reel > div { padding-bottom: 150px; }
+  .told .reel img { max-height: calc(100dvh - 206px); }
+}
 .viewer button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 10px; background: none; color: var(--muted); cursor: pointer; }
 .viewer button:hover { color: var(--text); }
 .viewer button:disabled { visibility: hidden; }
@@ -197,7 +227,9 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .prose pre { overflow-x: auto; color: var(--muted); font: 0.8em / 1.5 ui-monospace, Menlo, monospace; }
 
-.section { margin-top: 26px; }
+.section { display: flex; justify-content: space-between; align-items: baseline; margin-top: 26px; }
+.section .link { color: var(--muted); font-size: 0.88em; }
+.section .link:hover { color: var(--text); }
 footer { display: flex; flex-wrap: wrap; gap: 6px clamp(10px, 3.3vw, 24px); margin-top: 44px; font-size: 0.88em; color: var(--muted); }
 footer a { transition: color 150ms; }
 footer a:hover, footer [aria-current] { color: var(--text); }

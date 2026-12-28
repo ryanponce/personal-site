@@ -9,7 +9,6 @@ export async function getStaticPaths() {
 }
 
 const { photo } = Astro.props;
-const { set } = photo.data;
 const { Content } = await render(photo);
 ---
 
@@ -18,7 +17,7 @@ const { Content } = await render(photo);
     <Image src={photo.data.photo} alt={postLabel(photo)} width={1600} widths={[640, 960, 1600]} sizes="(max-width: 1028px) 100vw, 980px" loading="eager" fetchpriority="high" />
     {photo.data.title && <h1>{photo.data.title}</h1>}
     <Content />
-    {!set && <time datetime={photo.data.date.toISOString()}>{longDate(photo.data.date)}</time>}
-    <p><a class="link" href={set ? `/posts/${set.id}/` : '/photos/'}>{set ? 'More from this trip' : 'Photos'}</a></p>
+    <time datetime={photo.data.date.toISOString()}>{longDate(photo.data.date)}</time>
+    <p><a class="link" href="/photos/">Photos</a></p>
   </article>
 </Page>

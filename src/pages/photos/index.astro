@@ -2,10 +2,10 @@
 import PhotoPost from '../../components/PhotoPost.astro';
 import SetPreview from '../../components/SetPreview.astro';
 import Page from '../../layouts/Page.astro';
-import { getSets, getStream } from '../../content';
+import { getSets, getPhotos } from '../../content';
 
 const sets = await getSets();
-const stream = await getStream();
+const stream = await getPhotos();
 
 // Single photos and trips together, newest first.
 const feed = [

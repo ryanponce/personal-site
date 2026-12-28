@@ -3,7 +3,7 @@ import { render } from 'astro:content';
 import Photo from '../../components/Photo.astro';
 import Viewer from '../../components/Viewer.astro';
 import Page from '../../layouts/Page.astro';
-import { getPosts, longDate, postLabel } from '../../content';
+import { describe, getPosts, longDate, postLabel } from '../../content';
 
 export async function getStaticPaths() {
   return (await getPosts()).map((post) => ({ params: { id: post.id }, props: { post } }));
@@ -14,7 +14,7 @@ const { title, date, cover } = post.data;
 const { Content } = await render(post);
 ---
 
-<Page title={postLabel(post)} image={cover}>
+<Page title={postLabel(post)} description={describe(post)} image={cover}>
   <header>
     {title && <h1>{title}</h1>}
     <time datetime={date.toISOString()}>{longDate(date)}</time>

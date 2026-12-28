@@ -1,6 +1,7 @@
 ---
 title: The first house Sandy and I bought
 date: 2025-01-19
+description: "Our first house, a 1925 Spanish bungalow near Glassell Park in Los Angeles. Sandy and I lived there almost five years and remodeled the kitchen."
 cover: https://img.ryanponce.com/posts/glassell-park/house.jpg
 ---
 

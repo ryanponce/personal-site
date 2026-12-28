@@ -1,6 +1,7 @@
 ---
 title: Honeymoon
 date: 2020-01-15
+description: "Sandy and I went to Maui for our honeymoon, staying in Kaanapali. Snorkeling, shave ice in Lahaina, and Mama’s Fish House, all shot on film."
 cover: https://img.ryanponce.com/posts/honeymoon/westin-pool.jpg
 ---
 

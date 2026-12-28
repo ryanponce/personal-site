@@ -13,6 +13,8 @@ const posts = defineCollection({
     // Leave the title out and the post becomes a short note.
     title: z.string().optional(),
     date: z.coerce.date(),
+    // For Google and shared links. Without one, it's the start of the post.
+    description: z.string().max(160).optional(),
     // The first photo in a photo post. Its photos also open full screen.
     cover: photo.optional(),
   }),

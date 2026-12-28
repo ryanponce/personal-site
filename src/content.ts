@@ -19,6 +19,12 @@ const plain = (entry: { body?: string }) =>
     .replace(/\s+/g, ' ')
     .trim();
 
+/** What Google and shared links say about a post. */
+export function describe(post: CollectionEntry<'posts'>) {
+  const text = plain({ body: post.body?.replace(/<[^>]*>/g, '') });
+  return post.data.description ?? (text.length > 155 ? `${text.slice(0, 154).replace(/\s+\S*$/, '')}…` : text || undefined);
+}
+
 /** What full screen needs to know about a photo: which entry it's from, and the words to show with it. */
 export const about = (entry: CollectionEntry<'photos'>) => ({
   'data-entry': entry.id,

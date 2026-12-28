@@ -4,6 +4,15 @@
   font-weight: 100 900;
   font-display: swap;
 }
+/* What phones and computers already have, sized to match Geist so the text doesn't move when it arrives. */
+@font-face {
+  font-family: 'Like Geist';
+  src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 103%;
+  ascent-override: 97.57%;
+  descent-override: 28.64%;
+  line-gap-override: 0%;
+}
 
 :root {
   /* Moss. For Cocoa, use #1c1a18, #e2ddd8, #9e9b99 and #605d5b. */
@@ -23,7 +32,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 380 clamp(18px, 4.7vw, 21px) / 1.62 Geist, 'Helvetica Neue', sans-serif;
+  font: 380 clamp(18px, 4.7vw, 21px) / 1.62 Geist, 'Like Geist', sans-serif;
   letter-spacing: 0.005em;
   -webkit-text-size-adjust: 100%;
 }

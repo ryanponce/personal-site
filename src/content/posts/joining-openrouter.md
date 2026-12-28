@@ -1,6 +1,7 @@
 ---
 title: Joining OpenRouter
 date: 2026-12-14
+description: "In December 2026, I joined OpenRouter, now part of Stripe, on the Enterprise team. Before that, I was founding engineer at New Range."
 ---
 
 I joined [OpenRouter](https://openrouter.ai) (now part of [Stripe](https://stripe.com)) as a software engineer this month. I'm on the Enterprise team, working remotely from Orange County.

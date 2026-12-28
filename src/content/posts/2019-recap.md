@@ -1,6 +1,7 @@
 ---
 title: 2019 Recap
 date: 2019-12-23
+description: "Our 2019, month by month. We moved from Brooklyn back to Los Angeles, got married in Mexico City, and I turned 30."
 ---
 
 This year was a very busy year for me. Here are some of the big things that happened throughout the year.

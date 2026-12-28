@@ -8,8 +8,21 @@ interface Props {
   height?: string;
 }
 const { name, href, logo, height = '.8em' } = Astro.props;
+// Each logo's shape, so its space is ready before it loads.
+const shapes: Record<string, [width: number, height: number]> = {
+  'acorns.svg': [408, 510],
+  'iex.svg': [283, 283],
+  'newrange.png': [176, 85],
+  'openrouter.svg': [240, 170],
+  'robinhood.svg': [186, 240],
+  'say.svg': [256, 256],
+  'stripe.svg': [171, 240],
+  'sweetgreen.png': [96, 96],
+};
+if (!shapes[logo]) throw new Error(`Add the shape of ${logo} to Company.astro`);
+const [across, down] = shapes[logo];
 const Tag = href ? 'a' : 'span';
 ---
 
 {/* Punctuation goes inside <Company>, so it never lands alone on the next line. */}
-<span class="keep"><Tag class="company" href={href}><img src={`/logos/${logo}`} alt="" style={`height:${height}`} /><span>{name}</span></Tag><slot /></span>
+<span class="keep"><Tag class="company" href={href}><img src={`/logos/${logo}`} alt="" width={across} height={down} style={`height:${height}`} /><span>{name}</span></Tag><slot /></span>

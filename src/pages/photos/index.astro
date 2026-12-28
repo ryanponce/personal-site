@@ -7,7 +7,7 @@ import { getPhotos, photosIn } from '../../content';
 const entries = await getPhotos();
 ---
 
-<Page title="Photos" image={entries[0] && photosIn(entries[0])[0]!.src}>
+<Page title="Photos" description="I share photos of family, food, and work, with the newest ones first, and I keep adding more." image={entries[0] && photosIn(entries[0])[0]!.src}>
   <h1>Photos</h1>
   <div class="feed">
     {entries.map((photo) => <PhotoPost photo={photo} />)}

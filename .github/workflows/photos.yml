@@ -1,0 +1,27 @@
+name: Copy photos to R2
+
+on:
+  push:
+    branches: [photo-inbox]
+
+permissions:
+  contents: read
+
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ask the uploader to copy each photo
+        run: |
+          failed=0
+          while IFS= read -r photo; do
+            for try in 1 2 3; do
+              code=$(curl -sS -o /tmp/answer -w '%{http_code}' -X POST "https://ryanponce-photo-uploader.ponce.workers.dev/$photo") || code=000
+              case "$code" in 200|201) break ;; esac
+              sleep 5
+            done
+            echo "$code $photo $(cat /tmp/answer)"
+            case "$code" in 200|201) ;; *) failed=1 ;; esac
+          done < <(find photos posts -type f -name '*.jpg' 2>/dev/null | sort)
+          exit $failed

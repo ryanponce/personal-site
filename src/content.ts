@@ -10,14 +10,14 @@ export const getPhotos = async () => (await getCollection('photos')).sort(newest
 export const photosIn = (entry: CollectionEntry<'photos'>) =>
   entry.data.photos ?? [{ src: entry.data.photo!, alt: postLabel(entry) }];
 
-/** The latest photos: one from each entry first, then more from each until there are enough. */
+/**
+ * The latest photos: one from each entry first, then more from each until there are enough.
+ * The rest of those entries come along hidden, so opening one still shows all of it.
+ */
 export function latest(entries: CollectionEntry<'photos'>[], count: number) {
-  const all = entries.slice(0, count).flatMap((entry, e) => photosIn(entry).map((photo, turn) => ({ photo, e, turn })));
-  return all
-    .sort((a, b) => a.turn - b.turn || a.e - b.e)
-    .slice(0, count)
-    .sort((a, b) => a.e - b.e || a.turn - b.turn)
-    .map(({ photo }) => photo);
+  const all = entries.slice(0, count).flatMap((entry) => photosIn(entry).map((photo, turn) => ({ ...photo, entry: entry.id, turn })));
+  const shown = new Set([...all].sort((a, b) => a.turn - b.turn).slice(0, count));
+  return all.map((photo) => ({ ...photo, hidden: !shown.has(photo) }));
 }
 
 /** A post's or photo's title, or its text when it has none. Long text is cut to the first sentence. */

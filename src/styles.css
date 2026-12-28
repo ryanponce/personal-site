@@ -106,7 +106,7 @@ p:has(.company) { line-height: 1.82; }
 .strip img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 
 .posts { list-style: none; padding: 0; margin: -15px 0 0; }
-.posts a { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; padding: 7px 0; }
+.posts a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; }
 .posts a:hover span { text-decoration: underline 1px; text-underline-offset: 0.24em; }
 .posts time { flex: none; }
 

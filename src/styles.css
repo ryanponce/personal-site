@@ -7,10 +7,18 @@
 /* What phones and computers already have, sized to match Geist so the text doesn't move when it arrives. */
 @font-face {
   font-family: 'Like Geist';
-  src: local('Arial'), local('Liberation Sans'), local('Roboto'), local('Roboto-Regular');
-  size-adjust: 103%;
-  ascent-override: 97.57%;
-  descent-override: 28.64%;
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 102.4%;
+  ascent-override: 98.14%;
+  descent-override: 28.81%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Like Geist on Android';
+  src: local('Roboto'), local('Roboto-Regular');
+  size-adjust: 103.3%;
+  ascent-override: 97.29%;
+  descent-override: 28.56%;
   line-gap-override: 0%;
 }
 
@@ -32,7 +40,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: 380 clamp(18px, 4.7vw, 21px) / 1.62 Geist, 'Like Geist', sans-serif;
+  font: 380 clamp(18px, 4.7vw, 21px) / 1.62 Geist, 'Like Geist', 'Like Geist on Android', sans-serif;
   letter-spacing: 0.005em;
   -webkit-text-size-adjust: 100%;
 }

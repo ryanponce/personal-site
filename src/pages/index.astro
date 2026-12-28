@@ -3,9 +3,10 @@ import { Image } from 'astro:assets';
 import Company from '../components/Company.astro';
 import Viewer from '../components/Viewer.astro';
 import Page from '../layouts/Page.astro';
-import { getPhotos, getPosts, latest, longDate, postLabel } from '../content';
+import { about, getPhotos, getPosts, longDate, photosIn, postLabel } from '../content';
 
-const strip = latest(await getPhotos(), 5);
+// One tile for each moment. The rest of its photos come along hidden, to swipe to in full screen.
+const moments = (await getPhotos()).slice(0, 3);
 const posts = (await getPosts()).slice(0, 5);
 ---
 
@@ -31,15 +32,28 @@ const posts = (await getPosts()).slice(0, 5);
   </p>
   <p>I love hanging out with my family, programming, tiki drinks and Disneyland.</p>
 
-  <h2 class="section"><a class="link" href="/photos/">Photos</a></h2>
-  <div class="strip" style={`--count:${strip.filter(({ hidden }) => !hidden).length}`}>
+  <div class="section">
+    <h2>Photos</h2>
+    <a class="link" href="/photos/" aria-label="See all photos">See all</a>
+  </div>
+  <div class="strip" style={`--count:${moments.length}`}>
     {
-      strip.map(({ src, alt, entry, hidden }) => (
-        <Image src={src} alt={alt} width={1240} widths={[160, 240, 360, 640, 800, 1240]} sizes="(max-width: 668px) 30vw, 200px" loading={hidden ? 'lazy' : 'eager'} hidden={hidden} data-entry={entry} />
-      ))
+      moments.map((moment) => {
+        const photos = photosIn(moment);
+        return (
+          <div class="moment" data-more={photos.length > 1 ? photos.length : undefined}>
+            {photos.map(({ src, alt }, i) => (
+              <Image src={src} alt={alt} width={1240} widths={[160, 240, 360, 480, 640, 800, 1240]} sizes={`(max-width: 668px) ${Math.round(125 / moments.length)}vw, ${Math.round(830 / moments.length)}px`} loading={i ? 'lazy' : 'eager'} hidden={i > 0} {...about(moment)} />
+            ))}
+          </div>
+        );
+      })
     }
   </div>
-  <h2 class="section"><a class="link" href="/posts/">Posts</a></h2>
+  <div class="section">
+    <h2>Posts</h2>
+    <a class="link" href="/posts/" aria-label="See all posts">See all</a>
+  </div>
   <ul class="posts">
     {
       posts.map((post) => (

@@ -7,6 +7,7 @@
 <dialog class="viewer" aria-label="Photos">
   <div class="reel"></div>
   <p class="count" aria-live="polite"></p>
+  <p class="words"><span></span> <time></time></p>
   <button class="close" aria-label="Close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M19 5 5 19"></path></svg>
   </button>
@@ -18,9 +19,10 @@
   const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
   const reel = viewer.querySelector<HTMLElement>('.reel')!;
   const count = viewer.querySelector<HTMLElement>('.count')!;
+  const words = viewer.querySelector<HTMLElement>('.words')!;
   const groups = new Map<string, HTMLImageElement[]>();
   for (const photo of document.querySelectorAll<HTMLImageElement>('.strip img, .shot img, main > img:not(.avatar), .story img')) {
-    const name = photo.dataset.entry ?? photo.closest('.shot')?.id ?? 'post';
+    const name = photo.dataset.entry ?? 'post';
     groups.set(name, [...(groups.get(name) ?? []), photo]);
   }
   let photos: HTMLImageElement[] = [];
@@ -75,6 +77,10 @@
       );
     }
     pressed = 0;
+    const { caption = '', date = '' } = group[index]!.dataset;
+    words.firstElementChild!.textContent = caption;
+    words.lastElementChild!.textContent = date;
+    viewer.classList.toggle('told', Boolean(caption));
     morph(
       photos[index],
       () => {
@@ -86,9 +92,9 @@
     );
   }
 
-  // Come back to the photo you ended on.
+  // Come back to the photo you ended on, or its tile when it has none of its own.
   function close() {
-    const photo = photos[current];
+    const photo = photos[current]?.hidden ? photos.find(({ hidden }) => !hidden) : photos[current];
     morph(
       slide(current),
       () => {

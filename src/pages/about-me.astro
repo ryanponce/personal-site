@@ -1,6 +1,8 @@
 ---
 import Page from '../layouts/Page.astro';
-import selfie from '../content/posts/honeymoon/nikon-selfie.jpg';
+import { findPhoto } from '../photos.mjs';
+
+const selfie = findPhoto('https://img.ryanponce.com/posts/honeymoon/nikon-selfie.jpg');
 ---
 
 <Page title="About me" image={selfie}>

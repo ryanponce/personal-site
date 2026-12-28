@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
+import Photo from './Photo.astro';
 import Slides from './Slides.astro';
 import { about, longDate, postLabel } from '../content';
 
@@ -15,7 +15,7 @@ const { Content } = await render(photo);
 ---
 
 <article class="shot" id={photo.id}>
-  {src && <Image src={src} alt={postLabel(photo)} width={1240} widths={[360, 480, 640, 800, 1240]} sizes="(max-width: 668px) 100vw, 620px" {...about(photo)} />}
+  {src && <Photo src={src} alt={postLabel(photo)} widths={[360, 480, 640, 800, 1240]} sizes="(max-width: 668px) 100vw, 620px" {...about(photo)} />}
   <Wrap {...photos && { photos, about: about(photo) }}>
     {photo.data.title && <p>{photo.data.title}</p>}
     <Content />

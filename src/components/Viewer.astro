@@ -43,7 +43,8 @@
       const from = photos[i];
       const to = slide(i);
       if (!from || !to || to.srcset) continue;
-      if (from.currentSrc) to.style.backgroundImage = `url("${from.currentSrc}")`;
+      const blur = from.style.backgroundImage;
+      to.style.backgroundImage = from.complete && from.currentSrc ? `url("${from.currentSrc}"), ${blur}` : blur;
       to.sizes = '100vw';
       to.srcset = from.srcset;
     }
@@ -70,6 +71,7 @@
         ...photos.map((from) => {
           const img = new Image(Number(from.getAttribute('width')), Number(from.getAttribute('height')));
           img.alt = from.alt;
+          img.style.setProperty('--ratio', `${img.width / img.height}`);
           const slide = document.createElement('div');
           slide.append(img);
           return slide;

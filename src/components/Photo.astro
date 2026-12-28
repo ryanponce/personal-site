@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { photoAttributes, type Photo } from '../photos.mjs';
+
+interface Props extends Omit<HTMLAttributes<'img'>, 'src' | 'srcset' | 'width' | 'height'> {
+  src: Photo;
+  alt: string;
+  widths?: number[];
+  quality?: number;
+}
+const { src, alt, widths, quality, loading = 'lazy', ...rest } = Astro.props;
+---
+
+<img {...photoAttributes(src, widths, quality)} alt={alt} loading={loading} decoding="async" {...rest} />

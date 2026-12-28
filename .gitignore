@@ -2,3 +2,6 @@ node_modules/
 dist/
 .astro/
 .DS_Store
+
+# Clean photos on their way to the photo-inbox branch
+inbox/

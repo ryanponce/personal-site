@@ -1,6 +1,7 @@
 # ryanponce.com
 
-A static site built with [Astro](https://astro.build). No JavaScript is sent to the browser.
+A static site built with [Astro](https://astro.build). The only JavaScript is two small scripts, for
+swiping photos and opening them full screen.
 
 ```sh
 npm install
@@ -30,7 +31,7 @@ These two sit side by side.
 ![Coral](./coral.jpg)
 ```
 
-- The `cover` opens the post and puts it on the Photos page.
+- The `cover` is the first photo, under the title. Photos in the post open full screen.
 - A photo on its own is full width. Photos on neighbouring lines share a row, so two or three work well.
 - Use the full-size files. Smaller versions are made for you.
 
@@ -47,8 +48,31 @@ photo: ./sunset.jpg
 The caption goes here.
 ```
 
-The Photos page is one feed of single photos and trips, newest first. New photos also show first in the strip on the
-home page, and each one has its own page at `/photos/sunset/`.
+It shows on the Photos page, newest first, and in the strip on the home page. Tapping a photo always opens it full
+screen. Posts and photos stay separate, so a trip with a story goes in Posts.
+
+## Post a few photos from one moment
+
+Make a folder in `src/content/photos/` with two to eight photos and an `index.md`. They become one entry with one
+caption, to swipe through. For more than eight, post a trip instead.
+
+```md
+---
+date: 2026-12-25
+photos:
+  - src: ./dinner.jpg
+    alt: Ryan and Sandy in the kitchen
+  - src: ./ham.jpg
+    alt: Glazed ham with pineapple
+---
+
+One caption for all of them.
+```
+
+## Motion
+
+It's all at the end of `src/styles.css`: one easing curve, nothing longer than 280ms, and off for people who ask their
+device for less motion.
 
 ## Write a post or a short note
 

@@ -9,10 +9,9 @@ interface Props {
   title?: string;
   description?: string;
   image?: ImageMetadata;
-  wide?: boolean;
 }
 
-const { title, description = "Ryan Ponce is a software engineer at Stripe via OpenRouter. Work, photos and posts.", image = defaultImage, wide = false } = Astro.props;
+const { title, description = "Ryan Ponce is a software engineer at Stripe via OpenRouter. Work, photos and posts.", image = defaultImage } = Astro.props;
 const fullTitle = title ? `${title} - Ryan Ponce` : 'Ryan Ponce';
 const url = new URL(Astro.url.pathname, Astro.site);
 const card = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', layout: 'none' });
@@ -44,9 +43,10 @@ const is404 = Astro.url.pathname.startsWith('/404');
     <meta property="og:image" content={new URL(card.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
-  <body>
+  {/* Without a touch listener, Safari on iPhone skips the pressed look. */}
+  <body ontouchstart="">
     <div class:list={["wash", { short: !isHome }]} />
-    <main class:list={{ wide }}>
+    <main>
       {
         isHome ? (
           <>

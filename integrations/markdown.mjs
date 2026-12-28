@@ -62,7 +62,7 @@ function toMarkdown(html, url) {
     replacement: (text) => ` (${text})`,
   });
   service.addRule('chrome', {
-    filter: (node) => ['name', 'avatar', 'stops', 'strip'].some((name) => has(node, name)),
+    filter: (node) => ['name', 'avatar', 'stops', 'strip', 'steps'].some((name) => has(node, name)),
     replacement: () => '',
   });
 
@@ -97,10 +97,6 @@ ${top.join('\n')}
 ## Posts
 
 ${inFolder('posts/').join('\n')}
-
-## Photos
-
-${inFolder('photos/').join('\n') || '- See the Photos page'}
 
 ## Contact
 

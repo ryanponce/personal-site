@@ -1,0 +1,79 @@
+---
+// A few photos from one moment, side by side. The browser's own scrolling does the swiping.
+// Photos keep their shape and share one height, set so the widest still leaves the next one peeking in.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  photos: { src: ImageMetadata; alt: string }[];
+}
+const { photos } = Astro.props;
+const ratio = ({ width, height }: ImageMetadata) => width / height;
+const widest = Math.max(...photos.map(({ src }) => ratio(src)));
+---
+
+<div class="slides" style={`--widest:${widest.toFixed(4)}`}>
+  <div class="track">
+    {
+      photos.map(({ src, alt }) => (
+        <Image
+          src={src}
+          alt={alt}
+          width={1240}
+          widths={[360, 480, 640, 800, 1240]}
+          sizes={`(max-width: 668px) ${Math.round((88 * ratio(src)) / widest)}vw, ${Math.min(545, Math.round(560 * ratio(src)))}px`}
+        />
+      ))
+    }
+  </div>
+  <div class="under">
+    <div class="caption"><slot /></div>
+    <div class="steps">
+      <button class="prev" aria-label="Previous photo" aria-disabled="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"></path></svg></button>
+      <button class="next" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"></path></svg></button>
+      <p class="count"><span>1</span> / {photos.length}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  for (const slides of document.querySelectorAll<HTMLElement>('.slides')) {
+    const track = slides.querySelector<HTMLElement>('.track')!;
+    const photos = [...track.children] as HTMLElement[];
+    const prev = slides.querySelector<HTMLButtonElement>('.prev')!;
+    const next = slides.querySelector<HTMLButtonElement>('.next')!;
+    const count = slides.querySelector('.count')!;
+    let current = 0;
+    let aim = 0;
+    let clicked = 0;
+
+    // Where the track rests for each photo. The last ones can't go past the end.
+    const rest = (photo: HTMLElement) =>
+      Math.min(photo.offsetLeft - photos[0]!.offsetLeft, track.scrollWidth - track.clientWidth);
+
+    // A second click during the slide counts from where it's heading, not where it is.
+    const step = (by: number) => {
+      const from = performance.now() - clicked < 500 ? aim : current;
+      clicked = performance.now();
+      aim = Math.max(0, Math.min(from + by, photos.length - 1));
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: rest(photos[aim]!), behavior: still ? 'instant' : 'smooth' });
+    };
+
+    track.addEventListener('scroll', () => {
+      const away = photos.map((photo) => Math.abs(rest(photo) - track.scrollLeft));
+      const index = away.lastIndexOf(Math.min(...away));
+      if (index === current) return;
+      // A new number slides in from the side you're heading to.
+      const number = document.createElement('span');
+      number.textContent = String(index + 1);
+      number.style.setProperty('--from', index > current ? '0.5em' : '-0.5em');
+      count.firstElementChild!.replaceWith(number);
+      current = index;
+      prev.ariaDisabled = String(index === 0);
+      next.ariaDisabled = String(index === photos.length - 1);
+    }, { passive: true });
+    prev.addEventListener('click', () => step(-1));
+    next.addEventListener('click', () => step(1));
+  }
+</script>

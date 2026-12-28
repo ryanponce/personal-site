@@ -1,8 +1,9 @@
 ---
 import PhotoPost from '../../components/PhotoPost.astro';
 import SetPreview from '../../components/SetPreview.astro';
+import Viewer from '../../components/Viewer.astro';
 import Page from '../../layouts/Page.astro';
-import { getSets, getPhotos } from '../../content';
+import { getSets, getPhotos, photosIn } from '../../content';
 
 const sets = await getSets();
 const stream = await getPhotos();
@@ -14,9 +15,10 @@ const feed = [
 ].sort((a, b) => b.date.getTime() - a.date.getTime());
 ---
 
-<Page title="Photos" image={stream[0]?.data.photo ?? sets[0]?.photos[0]}>
+<Page title="Photos" image={stream[0] ? photosIn(stream[0])[0]!.src : sets[0]?.photos[0]}>
   <h1>Photos</h1>
   <div class="feed">
     {feed.map(({ photo, set }) => (photo ? <PhotoPost photo={photo} /> : <SetPreview {...set!} />))}
   </div>
+  {stream.some(({ data }) => data.photos) && <Viewer />}
 </Page>

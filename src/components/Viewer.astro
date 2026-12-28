@@ -1,5 +1,6 @@
 ---
 // Full-screen photos. Uses the browser's own dialog and scroll snapping, so swiping, Esc and focus just work.
+// A story's photos open as one reel, and each small set as its own.
 // Nothing big is downloaded until a photo is opened.
 ---
 
@@ -17,9 +18,13 @@
   const viewer = document.querySelector<HTMLDialogElement>('.viewer')!;
   const reel = viewer.querySelector<HTMLElement>('.reel')!;
   const count = viewer.querySelector<HTMLElement>('.count')!;
-  const photos = [...document.querySelectorAll<HTMLImageElement>('main > img, .story img')];
+  const find = (selector: string, within: ParentNode = document) => [...within.querySelectorAll<HTMLImageElement>(selector)];
+  const groups = [find('main > img, .story img'), ...[...document.querySelectorAll('.track')].map((track) => find('img', track))];
+  let photos: HTMLImageElement[] = [];
   let current = 0;
 
+  const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const slide = (index: number) => reel.children[index]?.firstElementChild as HTMLImageElement | undefined;
   const go = (index: number, behavior: ScrollBehavior = 'instant') =>
     reel.scrollTo({ left: Math.max(0, Math.min(index, photos.length - 1)) * reel.clientWidth, behavior });
 
@@ -31,7 +36,7 @@
     // This photo and its neighbours. The size already on the page shows until the sharp one arrives.
     for (const i of [index, index + 1, index - 1]) {
       const from = photos[i];
-      const to = reel.children[i]?.firstElementChild as HTMLImageElement | null;
+      const to = slide(i);
       if (!from || !to || to.srcset) continue;
       if (from.currentSrc) to.style.backgroundImage = `url("${from.currentSrc}")`;
       to.sizes = '100vw';
@@ -39,32 +44,71 @@
     }
   }
 
-  function open(index: number) {
-    if (!reel.childElementCount) {
-      for (const from of photos) {
-        const slide = document.createElement('div');
-        const img = new Image(Number(from.getAttribute('width')), Number(from.getAttribute('height')));
-        img.alt = from.alt;
-        slide.append(img);
-        reel.append(slide);
-      }
-    }
-    viewer.showModal();
-    show(index);
-    go(index);
+  /** Grows one photo into another, in browsers that can. `to` is read after the change, once it's on screen. */
+  function morph(from: HTMLElement | undefined, change: () => void, to: () => HTMLElement | undefined) {
+    if (!document.startViewTransition || still()) return change();
+    const name = (photo: HTMLElement | undefined, value: string) => photo?.style.setProperty('view-transition-name', value);
+    name(from, 'photo');
+    document
+      .startViewTransition(() => {
+        name(from, '');
+        change();
+        name(to(), 'photo');
+      })
+      .finished.finally(() => name(to(), ''));
   }
 
-  photos.forEach((photo, index) => {
-    photo.tabIndex = 0;
-    photo.setAttribute('role', 'button');
-    photo.setAttribute('aria-label', `View full screen: ${photo.alt || 'photo'}`);
-    photo.addEventListener('click', () => open(index));
-    photo.addEventListener('keydown', (event) => {
-      if (event.key !== 'Enter' && event.key !== ' ') return;
-      event.preventDefault();
-      open(index);
+  function open(group: HTMLImageElement[], index: number) {
+    if (photos !== group) {
+      photos = group;
+      reel.replaceChildren(
+        ...photos.map((from) => {
+          const img = new Image(Number(from.getAttribute('width')), Number(from.getAttribute('height')));
+          img.alt = from.alt;
+          const slide = document.createElement('div');
+          slide.append(img);
+          return slide;
+        }),
+      );
+    }
+    morph(
+      photos[index],
+      () => {
+        viewer.showModal();
+        show(index);
+        go(index);
+      },
+      () => slide(index),
+    );
+  }
+
+  // Come back to the photo you ended on.
+  function close() {
+    const photo = photos[current];
+    morph(
+      slide(current),
+      () => {
+        viewer.close();
+        photo?.focus({ preventScroll: true });
+        photo?.scrollIntoView({ block: 'nearest', inline: 'start' });
+      },
+      () => photo,
+    );
+  }
+
+  for (const group of groups) {
+    group.forEach((photo, index) => {
+      photo.tabIndex = 0;
+      photo.setAttribute('role', 'button');
+      photo.setAttribute('aria-label', `View full screen: ${photo.alt || 'photo'}`);
+      photo.addEventListener('click', () => open(group, index));
+      photo.addEventListener('keydown', (event) => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        open(group, index);
+      });
     });
-  });
+  }
 
   reel.addEventListener('scroll', () => {
     const index = Math.round(reel.scrollLeft / reel.clientWidth);
@@ -72,7 +116,11 @@
   });
   addEventListener('resize', () => viewer.open && go(current));
 
-  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth');
+  const smooth = () => (still() ? 'instant' : 'smooth');
+  viewer.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    close();
+  });
   viewer.addEventListener('keydown', (event) => {
     const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
     if (!step) return;
@@ -83,9 +131,6 @@
     const button = (event.target as Element).closest('button');
     if (button?.className === 'prev') go(current - 1, smooth());
     else if (button?.className === 'next') go(current + 1, smooth());
-    else if (button || !(event.target instanceof HTMLImageElement)) viewer.close();
+    else if (button || !(event.target instanceof HTMLImageElement)) close();
   });
-  // Come back to the photo you ended on.
-  viewer.addEventListener('close', () => photos[current]?.focus({ preventScroll: true }));
-  viewer.addEventListener('close', () => photos[current]?.scrollIntoView({ block: 'nearest' }));
 </script>

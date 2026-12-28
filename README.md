@@ -1,6 +1,7 @@
 # ryanponce.com
 
-A static site built with [Astro](https://astro.build). No JavaScript is sent to the browser.
+A static site built with [Astro](https://astro.build). The only JavaScript is a few small scripts for
+swiping photos, full screen and page transitions.
 
 ```sh
 npm install
@@ -49,6 +50,29 @@ The caption goes here.
 
 The Photos page is one feed of single photos and trips, newest first. New photos also show first in the strip on the
 home page, and each one has its own page at `/photos/sunset/`.
+
+## Post a few photos from one moment
+
+Make a folder in `src/content/photos/` with two to eight photos and an `index.md`. They become one entry with one
+caption, to swipe through. For more than eight, post a trip instead.
+
+```md
+---
+date: 2026-12-25
+photos:
+  - src: ./dinner.jpg
+    alt: Ryan and Sandy in the kitchen
+  - src: ./ham.jpg
+    alt: Glazed ham with pineapple
+---
+
+One caption for all of them.
+```
+
+## Motion
+
+It's all at the end of `src/styles.css`: one easing curve, nothing longer than 280ms, and off for people who ask their
+device for less motion. `src/components/Motion.astro` picks which photo carries over between pages.
 
 ## Write a post or a short note
 

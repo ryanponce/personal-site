@@ -1,0 +1,45 @@
+---
+// Page changes are a short fade, done by the browser (see "Motion" in styles.css).
+// This names what carries over: the photo you tapped, and the picture of me at the top.
+// Browsers without page transitions just load the next page.
+---
+
+<script is:inline>
+  (() => {
+    let named = [];
+    let clicked;
+
+    const carry = (image, name) => {
+      const box = image?.getBoundingClientRect();
+      // Something scrolled away would fly in from off screen.
+      if (!box || box.bottom < 0 || box.top > innerHeight) return;
+      image.style.viewTransitionName = name;
+      named.push(image);
+    };
+
+    const clear = () => {
+      for (const image of named) image.style.viewTransitionName = '';
+      named = [];
+    };
+
+    const match = (transition, other) => {
+      if (!transition || !other) return;
+      clear();
+      const path = new URL(other).pathname;
+      const thumbnail = [clicked, ...document.querySelectorAll(`a[href="${CSS.escape(path)}"]`)].find(
+        (link) => link?.pathname === path && link.querySelector('img:not(.avatar)'),
+      );
+      // Opening a photo names its thumbnail. The page it opens names the big one, and the other way round going back.
+      const big = document.querySelector('main > img:not(.avatar), .photo > img, .photo .track img');
+      carry(thumbnail?.querySelector('img') ?? big, 'photo');
+      carry(document.querySelector('.avatar'), 'avatar');
+      transition.finished.finally(clear);
+    };
+
+    addEventListener('click', (event) => (clicked = event.target.closest?.('a')), true);
+    addEventListener('pageswap', (event) => match(event.viewTransition, event.activation?.entry?.url));
+    addEventListener('pagereveal', (event) => match(event.viewTransition, window.navigation?.activation?.from?.url));
+    // Without a touch listener, Safari on iPhone skips the pressed look.
+    addEventListener('touchstart', () => {}, { passive: true });
+  })();
+</script>

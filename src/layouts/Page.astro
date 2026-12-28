@@ -3,6 +3,7 @@ import { getImage, Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import avatar from '../assets/avatar.png';
 import defaultImage from '../content/posts/honeymoon/westin-ocean.jpg';
+import Motion from '../components/Motion.astro';
 import '../styles.css';
 
 interface Props {
@@ -43,6 +44,7 @@ const is404 = Astro.url.pathname.startsWith('/404');
     <meta property="og:url" content={url} />
     <meta property="og:image" content={new URL(card.src, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <Motion />
   </head>
   <body>
     <div class:list={["wash", { short: !isHome }]} />

@@ -15,16 +15,20 @@ const posts = defineCollection({
     }),
 });
 
-// One-off photos that don't belong to a trip.
+// One-off photos that don't belong to a trip: one photo, or a few from the same moment.
 const photos = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/photos' }),
+  loader: glob({ pattern: '**/*.md', base: './src/content/photos' }),
   schema: ({ image }) =>
-    z.object({
-      // Optional: the text under the photo is the caption.
-      title: z.string().optional(),
-      date: z.coerce.date(),
-      photo: image(),
-    }),
+    z
+      .object({
+        // Optional: the text under the photo is the caption.
+        title: z.string().optional(),
+        date: z.coerce.date(),
+        photo: image().optional(),
+        // Two to eight photos to swipe through. More than that reads better as a post with a cover.
+        photos: z.array(z.object({ src: image(), alt: z.string() })).min(2).max(8).optional(),
+      })
+      .refine(({ photo, photos }) => !photo !== !photos, 'Use either `photo` or `photos`.'),
 });
 
 export const collections = { posts, photos };

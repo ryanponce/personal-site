@@ -1,20 +1,30 @@
 ---
 import { Image } from 'astro:assets';
 import { render, type CollectionEntry } from 'astro:content';
+import Slides from './Slides.astro';
 import { longDate, postLabel } from '../content';
 
 interface Props {
   photo: CollectionEntry<'photos'>;
 }
 const { photo } = Astro.props;
+const { photo: src, photos } = photo.data;
+// A few photos: the caption sits under them, next to the arrows.
+const Wrap = photos ? Slides : Fragment;
 const { Content } = await render(photo);
 ---
 
 <article class="shot">
-  <a href={`/photos/${photo.id}/`}>
-    <Image src={photo.data.photo} alt={postLabel(photo)} width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" />
-  </a>
-  {photo.data.title && <p>{photo.data.title}</p>}
-  <Content />
-  <time datetime={photo.data.date.toISOString()}>{longDate(photo.data.date)}</time>
+  {
+    src && (
+      <a href={`/photos/${photo.id}/`}>
+        <Image src={src} alt={postLabel(photo)} width={1240} widths={[640, 960, 1240]} sizes="(max-width: 668px) 100vw, 620px" />
+      </a>
+    )
+  }
+  <Wrap {...photos && { photos }}>
+    {photo.data.title && <p>{photo.data.title}</p>}
+    <Content />
+    <time datetime={photo.data.date.toISOString()}>{longDate(photo.data.date)}</time>
+  </Wrap>
 </article>

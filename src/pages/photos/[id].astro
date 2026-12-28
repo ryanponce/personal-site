@@ -1,23 +1,32 @@
 ---
 import { Image } from 'astro:assets';
 import { render } from 'astro:content';
+import Slides from '../../components/Slides.astro';
+import Viewer from '../../components/Viewer.astro';
 import Page from '../../layouts/Page.astro';
-import { getPhotos, longDate, postLabel } from '../../content';
+import { getPhotos, longDate, photosIn, postLabel } from '../../content';
 
 export async function getStaticPaths() {
   return (await getPhotos()).map((photo) => ({ params: { id: photo.id }, props: { photo } }));
 }
 
 const { photo } = Astro.props;
+const { photos } = photo.data;
+const [first] = photosIn(photo);
+// A few photos: the caption sits under them, next to the arrows.
+const Wrap = photos ? Slides : Fragment;
 const { Content } = await render(photo);
 ---
 
-<Page title={postLabel(photo)} image={photo.data.photo} wide>
+<Page title={postLabel(photo)} image={first!.src} wide={!photos}>
   <article class="photo">
-    <Image src={photo.data.photo} alt={postLabel(photo)} width={1600} widths={[640, 960, 1600]} sizes="(max-width: 1028px) 100vw, 980px" loading="eager" fetchpriority="high" />
-    {photo.data.title && <h1>{photo.data.title}</h1>}
-    <Content />
-    <time datetime={photo.data.date.toISOString()}>{longDate(photo.data.date)}</time>
+    {!photos && <Image src={first!.src} alt={first!.alt} width={1600} widths={[640, 960, 1600]} sizes="(max-width: 1028px) 100vw, 980px" loading="eager" fetchpriority="high" />}
+    <Wrap {...photos && { photos, loading: 'eager' as const }}>
+      {photo.data.title && <h1>{photo.data.title}</h1>}
+      <Content />
+      <time datetime={photo.data.date.toISOString()}>{longDate(photo.data.date)}</time>
+    </Wrap>
     <p><a class="link" href="/photos/">Photos</a></p>
   </article>
+  {photos && <Viewer />}
 </Page>

@@ -2,21 +2,21 @@
 import { Image } from 'astro:assets';
 import Company from '../components/Company.astro';
 import Page from '../layouts/Page.astro';
-import { getPosts, getSets, getPhotos, longDate, postLabel, sample } from '../content';
+import { getPosts, getSets, getPhotos, longDate, photosIn, postLabel, sample } from '../content';
 
 const [set, ...olderSets] = await getSets();
 const stream = await getPhotos();
 
-// Newest one-off photos first, then a few from the latest set.
+// Newest moments first, one photo each, then a few from the latest set.
 const singles = stream
   .filter(({ data }) => !set || data.date >= set.post.data.date)
   .slice(0, 4)
-  .map((photo) => ({ src: photo.data.photo, alt: postLabel(photo), href: `/photos/${photo.id}/` }));
+  .map((photo) => ({ src: photosIn(photo)[0]!.src, alt: postLabel(photo), href: `/photos/${photo.id}/` }));
 const fromSet = set
   ? sample(set.photos, 5 - singles.length).map((src) => ({ src, alt: '', href: `/posts/${set.post.id}/` }))
   : [];
 const strip = [...singles, ...fromSet];
-const total = [set, ...olderSets].reduce((sum, s) => sum + (s?.photos.length ?? 0), stream.length);
+const total = [set, ...olderSets].reduce((sum, s) => sum + (s?.photos.length ?? 0), stream.flatMap(photosIn).length);
 const posts = await getPosts();
 ---
 

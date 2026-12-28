@@ -13,6 +13,8 @@
   --line: #5c5e5b;
   --block: rgb(224 222 215 / 0.08);
   --block-hover: rgb(224 222 215 / 0.15);
+  /* Quick at the start, soft at the end. Used for everything that moves. */
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 * { box-sizing: border-box; }
@@ -79,6 +81,7 @@ time { color: var(--muted); }
   text-decoration: underline 1px var(--line);
   text-underline-offset: 0.24em;
 }
+.link, .prose a, .photo p a { transition: text-decoration-color 150ms; }
 .link:hover, .prose a:hover, .photo p a:hover { text-decoration-color: var(--text); }
 
 /*
@@ -94,6 +97,7 @@ time { color: var(--muted); }
   font-weight: 480;
   line-height: 1.52;
   white-space: nowrap;
+  transition: background-color 150ms, scale 150ms var(--ease);
 }
 .keep { white-space: nowrap; }
 .company > span { align-self: baseline; }
@@ -107,7 +111,8 @@ p:has(.company) { line-height: 1.82; }
 
 .posts { list-style: none; padding: 0; margin: -15px 0 0; }
 .posts a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 7px 0; }
-.posts a:hover span { text-decoration: underline 1px; text-underline-offset: 0.24em; }
+.posts span, .set strong, .timeline h2 a { text-decoration: underline 1px transparent; text-underline-offset: 0.24em; transition: text-decoration-color 150ms; }
+.posts a:hover span { text-decoration-color: currentColor; }
 .posts time { flex: none; }
 
 /* Single photos and trips in one column, newest first. */
@@ -117,12 +122,42 @@ p:has(.company) { line-height: 1.82; }
 .shot img { width: 100%; }
 .shot time, .photo time { font-size: 0.8em; }
 
+/* A few photos from one moment. They share a height, and the next one always peeks in. */
+.slides { container-type: inline-size; }
+.track { position: relative; display: flex; gap: 8px; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.shot .track img, .photo .track img {
+  flex: none;
+  width: auto;
+  height: min(560px, 74vh, calc(88cqi / var(--widest)));
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  scroll-snap-align: start;
+}
+.track img[role='button']:focus-visible { outline-offset: -4px; }
+.under { display: flex; justify-content: space-between; align-items: start; gap: 20px; margin-top: 12px; }
+.steps { flex: none; display: flex; align-items: center; margin-top: -2px; color: var(--muted); }
+.steps .count { min-width: 2.7em; margin-left: 6px; font-size: 0.8em; text-align: right; font-variant-numeric: tabular-nums; }
+.steps .count span { display: inline-block; }
+.steps button { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 10px; background: none; color: inherit; cursor: pointer; transition: color 150ms, background-color 150ms, opacity 150ms, scale 150ms var(--ease); }
+.steps button:hover { background: var(--block); color: var(--text); }
+.steps button[aria-disabled='true'] { opacity: 0.35; background: none; color: inherit; cursor: default; }
+.steps button:focus-visible { outline: 2px solid var(--text); outline-offset: -2px; }
+.steps svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 668px) {
+  .track { margin-inline: -24px; padding-inline: 24px; scroll-padding-inline: 24px; }
+}
+@media (hover: none) {
+  .steps button { display: none; }
+  .steps .count { line-height: 2; }
+}
+
 /* A set of photos: one big, three small, and how many more there are. */
 .set { display: flex; flex-direction: column; gap: 10px; }
 .set > img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .set p { display: flex; justify-content: space-between; margin-top: 4px; }
 .set strong { font-weight: 400; }
-.set:hover strong { text-decoration: underline 1px; text-underline-offset: 0.24em; }
+.set:hover strong { text-decoration-color: currentColor; }
 
 .more { display: block; position: relative; }
 .more[data-more]::after {
@@ -155,7 +190,7 @@ p:has(.company) { line-height: 1.82; }
 .story > p:first-child { margin-top: 0; }
 
 /* Full-screen photos, opened from a story. */
-main > img[role='button'], .story img[role='button'] { cursor: zoom-in; }
+main > img[role='button'], .story img[role='button'], .track img[role='button'] { cursor: zoom-in; }
 img[role='button']:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0f110f; color: var(--text); overflow: hidden; }
@@ -181,6 +216,7 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 
 .section { margin-top: 26px; }
 footer { display: flex; flex-wrap: wrap; gap: 6px clamp(10px, 3.3vw, 24px); margin-top: 44px; font-size: 0.88em; color: var(--muted); }
+footer a { transition: color 150ms; }
 footer a:hover, footer [aria-current] { color: var(--text); }
 
 .wash.short { height: 210px; }
@@ -227,7 +263,7 @@ a.name { display: flex; align-items: center; gap: 12px; width: max-content; marg
 .stop img { max-width: 25px; max-height: 21px; border-radius: 0; }
 .stop img[src$='.png'] { border-radius: 4px; }
 .timeline h2:nth-child(2):has(+ .role) { grid-column: 1 / -1; }
-.timeline h2 a:hover { text-decoration: underline 1px; text-underline-offset: 0.24em; }
+.timeline h2 a:hover { text-decoration-color: currentColor; }
 .years { color: var(--muted); font-size: 0.92em; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .timeline p { grid-column: 1 / -1; font-size: 0.92em; margin-top: 7px; }
 .timeline .role { margin-top: 0; color: var(--muted); font-size: 1em; }
@@ -235,3 +271,36 @@ a.name { display: flex; align-items: center; gap: 12px; width: max-content; marg
 .news li { display: flex; flex-wrap: wrap; gap: 0 0.65em; }
 .news li + li { margin-top: 6px; }
 .news span { color: var(--muted); white-space: nowrap; }
+
+/*
+ * Motion. Small and quick: things give a little when pressed, and pages and photos fade or grow into each other.
+ * None of it runs for people who ask their device for less motion.
+ */
+.strip a, .shot > a, .set, .viewer button { transition: scale 150ms var(--ease); }
+
+@media (prefers-reduced-motion: no-preference) {
+  a.company:active, .strip a:active { scale: 0.97; }
+  .shot > a:active, .set:active { scale: 0.99; }
+  .steps button:active:not([aria-disabled='true']), .viewer button:active { scale: 0.92; }
+
+  .steps .count span { transition: translate 220ms var(--ease), opacity 160ms; }
+  @starting-style {
+    .steps .count span { translate: 0 var(--from, 0); opacity: 0; }
+  }
+
+  @view-transition { navigation: auto; }
+  ::view-transition { background: var(--bg); }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 180ms; }
+  ::view-transition-group(avatar) { animation-duration: 240ms; animation-timing-function: var(--ease); }
+
+  /* The photo you open grows from where it was. The old copy stays underneath until the new one has faded in. */
+  ::view-transition-group(photo) { animation-duration: 280ms; animation-timing-function: var(--ease); }
+  ::view-transition-image-pair(photo) { overflow: hidden; border-radius: 6px; }
+  ::view-transition-old(photo), ::view-transition-new(photo) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+  ::view-transition-old(photo) { animation: none; }
+  /* Nothing on the next page to grow into, so it just leaves. */
+  ::view-transition-old(photo):only-child { animation: leave 120ms both; }
+  ::view-transition-new(photo) { animation: arrive 160ms both; }
+}
+@keyframes arrive { from { opacity: 0; } }
+@keyframes leave { to { opacity: 0; } }

@@ -7,6 +7,10 @@ const newestFirst = (a: { data: { date: Date } }, b: { data: { date: Date } }) =
 export const getPosts = async () => (await getCollection('posts')).sort(newestFirst);
 export const getPhotos = async () => (await getCollection('photos')).sort(newestFirst);
 
+/** Every photo in an entry, whether it has one or a few. */
+export const photosIn = (entry: CollectionEntry<'photos'>) =>
+  entry.data.photos ?? [{ src: entry.data.photo!, alt: postLabel(entry) }];
+
 const files = import.meta.glob<ImageMetadata>('./content/posts/*/*.{jpg,jpeg,png,webp}', {
   eager: true,
   import: 'default',
@@ -30,7 +34,7 @@ export const sample = <T>(items: T[], count: number) =>
     ? items
     : Array.from({ length: count }, (_, i) => items[Math.floor((i * items.length) / count)]!);
 
-/** A post's or photo's title, or the start of its text when it has none. */
+/** A post's or photo's title, or its text when it has none. Long text is cut to the first sentence. */
 export function postLabel(post: CollectionEntry<'posts'> | CollectionEntry<'photos'>) {
   if (post.data.title) return post.data.title;
   const text = (post.body ?? '')
@@ -39,6 +43,8 @@ export function postLabel(post: CollectionEntry<'posts'> | CollectionEntry<'phot
     .replace(/[*_`#>]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
+  const sentence = text.length > 80 && text.match(/^.{10,79}?[.!?](?= )/)?.[0];
+  if (sentence) return sentence;
   return text.length > 80 ? `${text.slice(0, 79).trimEnd()}…` : text || (post.collection === 'photos' ? 'Photo' : 'Note');
 }
 

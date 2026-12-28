@@ -2,10 +2,10 @@
 import { Image } from 'astro:assets';
 import Company from '../components/Company.astro';
 import Page from '../layouts/Page.astro';
-import { getPosts, getSets, getStream, longDate, postLabel, sample } from '../content';
+import { getPosts, getSets, getPhotos, longDate, postLabel, sample } from '../content';
 
 const [set, ...olderSets] = await getSets();
-const stream = await getStream();
+const stream = await getPhotos();
 
 // Newest one-off photos first, then a few from the latest set.
 const singles = stream

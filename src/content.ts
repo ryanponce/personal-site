@@ -6,8 +6,6 @@ const newestFirst = (a: { data: { date: Date } }, b: { data: { date: Date } }) =
 
 export const getPosts = async () => (await getCollection('posts')).sort(newestFirst);
 export const getPhotos = async () => (await getCollection('photos')).sort(newestFirst);
-/** One-off photos, without the ones already shown in a set. */
-export const getStream = async () => (await getPhotos()).filter((photo) => !photo.data.set);
 
 const files = import.meta.glob<ImageMetadata>('./content/posts/*/*.{jpg,jpeg,png,webp}', {
   eager: true,

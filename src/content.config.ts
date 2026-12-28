@@ -1,4 +1,4 @@
-import { defineCollection, reference } from 'astro:content';
+import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
@@ -24,8 +24,6 @@ const photos = defineCollection({
       title: z.string().optional(),
       date: z.coerce.date(),
       photo: image(),
-      // The post this photo is shown in, if any. Keeps it out of the stream.
-      set: reference('posts').optional(),
     }),
 });
 

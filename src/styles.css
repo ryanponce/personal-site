@@ -177,6 +177,8 @@ html:has(.viewer[open]) { overflow: hidden; scrollbar-gutter: stable; }
 .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #0f110f; color: var(--text); overflow: hidden; }
 .viewer::backdrop { background: #0f110f; }
 .reel { display: flex; height: 100%; overflow: auto hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
+/* It fills the screen, so a focus ring would only frame the page. The buttons keep theirs. */
+.reel:focus-visible { outline: none; }
 .reel > div { flex: 0 0 100%; display: grid; place-items: center; min-width: 0; padding: 56px 88px; scroll-snap-align: center; scroll-snap-stop: always; }
 .reel img { width: auto; max-width: 100%; max-height: calc(100dvh - 112px); border-radius: 0; background: center / cover no-repeat; }
 .viewer .count { position: absolute; top: 14px; left: 20px; color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; }
